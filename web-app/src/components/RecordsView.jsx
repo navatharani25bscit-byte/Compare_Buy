@@ -6,11 +6,13 @@ import {
   FolderOpen,
   Plus,
   Search,
+  ShoppingBag,
   Trash2,
   X,
 } from 'lucide-react';
 import { CATEGORIES } from '../data/consumerRights.js';
 import { CompareBuyLogo } from './CompareBuyLogo.jsx';
+import PurchaseForm from './PurchaseForm.jsx';
 import {
   analyzeComparison,
   buildPlainTextSummary,
@@ -173,6 +175,9 @@ export function RecordDetailModal({ record, onClose, onDelete, onNotify }) {
 
 export default function RecordsView({
   records,
+  purchases = [],
+  onAddPurchase,
+  onDeletePurchase,
   onDeleteRecord,
   onInspectRecord,
   onNavigateCompare,
@@ -182,6 +187,7 @@ export default function RecordsView({
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [invoiceOnly, setInvoiceOnly] = useState(false);
+  const [showForm, setShowForm] = useState(true);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -200,6 +206,26 @@ export default function RecordsView({
       );
     });
   }, [records, query, category, invoiceOnly]);
+
+  const filteredPurchases = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return purchases.filter((item) => {
+      if (category !== 'All' && item.category !== category) return false;
+      if (invoiceOnly && !item.hasInvoice) return false;
+      if (!q) return true;
+      return (
+        item.productName.toLowerCase().includes(q) ||
+        item.brand.toLowerCase().includes(q) ||
+        item.shop.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q)
+      );
+    });
+  }, [purchases, query, category, invoiceOnly]);
+
+  const totalPurchaseSpend = filteredPurchases.reduce(
+    (sum, item) => sum + (Number(item.totalAmount) || Number(item.price) * Number(item.quantity)),
+    0,
+  );
 
   const handleExportCsv = () => {
     if (filtered.length === 0) return;
@@ -244,13 +270,95 @@ export default function RecordsView({
           <button
             type="button"
             className="btn btn-primary btn-sm"
-            onClick={onNavigateCompare}
+            onClick={() => setShowForm((prev) => !prev)}
           >
             <Plus size={15} />
-            <span>New Record</span>
+            <span>{showForm ? 'Hide Form' : 'Add Purchase'}</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={onNavigateCompare}
+          >
+            <span>New Comparison</span>
           </button>
         </div>
       </div>
+
+      {showForm && onAddPurchase && (
+        <div style={{ marginBottom: 20 }}>
+          <PurchaseForm
+            onAddPurchase={onAddPurchase}
+            onCancel={() => setShowForm(false)}
+          />
+        </div>
+      )}
+
+      {purchases.length > 0 && (
+        <div className="card stack-md" style={{ marginBottom: 20 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <ShoppingBag size={19} color="var(--primary)" />
+              <div>
+                <h2 className="card-title">Logged Purchases ({filteredPurchases.length})</h2>
+                <p className="card-muted">Total shown: {formatINR(totalPurchaseSpend)}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Product</th>
+                  <th>Brand</th>
+                  <th>Category</th>
+                  <th>Shop</th>
+                  <th className="num">Qty</th>
+                  <th className="num">Unit Price</th>
+                  <th className="num">Total</th>
+                  <th>Invoice</th>
+                  <th className="num">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredPurchases.map((item) => (
+                  <tr key={item.id}>
+                    <td>{formatDate(item.date)}</td>
+                    <td>
+                      <strong>{item.productName}</strong>
+                    </td>
+                    <td>{item.brand}</td>
+                    <td>{item.category}</td>
+                    <td>{item.shop}</td>
+                    <td className="num">{item.quantity}</td>
+                    <td className="num">{formatINR(item.price)}</td>
+                    <td className="num">
+                      <strong>{formatINR(item.totalAmount)}</strong>
+                    </td>
+                    <td>
+                      <span className={`badge ${item.hasInvoice ? 'badge-success' : 'badge-warning'}`}>
+                        {item.hasInvoice ? 'Yes' : 'No'}
+                      </span>
+                    </td>
+                    <td className="num">
+                      <button
+                        type="button"
+                        className="btn btn-danger-soft btn-sm"
+                        aria-label={`Delete ${item.productName}`}
+                        onClick={() => onDeletePurchase?.(item.id)}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       <div className="card stack-md">
         <div className="toolbar" style={{ marginBottom: 0 }}>

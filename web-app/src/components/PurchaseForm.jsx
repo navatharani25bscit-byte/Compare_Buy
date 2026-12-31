@@ -1,0 +1,320 @@
+import { useState } from 'react';
+import { AlertCircle, CheckCircle2, Plus, RotateCcw } from 'lucide-react';
+import { CATEGORIES } from '../data/consumerRights.js';
+import { formatINR } from '../utils/comparison.js';
+
+function getTodayIsoDate() {
+  const now = new Date();
+  const offsetMs = now.getTimezoneOffset() * 60000;
+  return new Date(now.getTime() - offsetMs).toISOString().split('T')[0];
+}
+
+function createInitialValues() {
+  return {
+    productName: '',
+    brand: '',
+    category: CATEGORIES[0],
+    quantity: '1',
+    shop: '',
+    date: getTodayIsoDate(),
+    price: '',
+    hasInvoice: true,
+    notes: '',
+  };
+}
+
+function validatePurchase(values) {
+  const errors = {};
+  const today = getTodayIsoDate();
+
+  if (!values.productName.trim() || values.productName.trim().length < 2) {
+    errors.productName = 'Enter a product name (at least 2 characters).';
+  }
+  if (!values.brand.trim() || values.brand.trim().length < 2) {
+    errors.brand = 'Enter a brand name (at least 2 characters).';
+  }
+  if (!values.category || !CATEGORIES.includes(values.category)) {
+    errors.category = 'Select a valid category.';
+  }
+
+  const qty = Number(values.quantity);
+  if (!values.quantity.toString().trim() || !Number.isFinite(qty) || qty <= 0) {
+    errors.quantity = 'Enter a valid quantity greater than 0.';
+  } else if (qty > 10000) {
+    errors.quantity = 'Quantity seems unusually high (max 10,000).';
+  }
+
+  if (!values.shop.trim() || values.shop.trim().length < 2) {
+    errors.shop = 'Enter the shop, store, or platform name.';
+  }
+
+  if (!values.date) {
+    errors.date = 'Select the purchase date.';
+  } else if (values.date > today) {
+    errors.date = 'Purchase date cannot be in the future.';
+  }
+
+  const price = Number(values.price);
+  if (!values.price.toString().trim() || !Number.isFinite(price) || price <= 0) {
+    errors.price = 'Enter a valid price greater than ₹0.';
+  } else if (price > 100000000) {
+    errors.price = 'Price exceeds allowed range.';
+  }
+
+  return errors;
+}
+
+export default function PurchaseForm({ onAddPurchase, onCancel }) {
+  const [values, setValues] = useState(createInitialValues);
+  const [touched, setTouched] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const errors = validatePurchase(values);
+  const showError = (field) => (submitted || touched[field]) && errors[field];
+
+  const qtyNum = Number(values.quantity) > 0 ? Number(values.quantity) : 0;
+  const priceNum = Number(values.price) > 0 ? Number(values.price) : 0;
+  const lineTotal = qtyNum * priceNum;
+
+  const handleChange = (field, nextValue) => {
+    setValues((prev) => ({ ...prev, [field]: nextValue }));
+  };
+
+  const handleBlur = (field) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+  };
+
+  const handleReset = () => {
+    setValues(createInitialValues());
+    setTouched({});
+    setSubmitted(false);
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setSubmitted(true);
+    if (Object.keys(errors).length > 0) return;
+
+    onAddPurchase({
+      id: `buy-${Date.now()}`,
+      productName: values.productName.trim(),
+      brand: values.brand.trim(),
+      category: values.category,
+      quantity: Number(values.quantity),
+      shop: values.shop.trim(),
+      date: values.date,
+      price: Number(values.price),
+      totalAmount: lineTotal,
+      hasInvoice: Boolean(values.hasInvoice),
+      notes: values.notes.trim(),
+      createdAt: new Date().toISOString(),
+    });
+    handleReset();
+  };
+
+  return (
+    <form className="card stack-md purchase-form" onSubmit={handleSubmit} noValidate>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
+        <div>
+          <span className="badge badge-primary" style={{ marginBottom: 6 }}>
+            Add Purchase Entry
+          </span>
+          <h2 className="card-title">Log a New Purchase</h2>
+          <p className="card-muted">
+            Record product, brand, shop, quantity, date, and unit price with instant validation.
+          </p>
+        </div>
+        <button type="button" className="btn btn-secondary btn-sm" onClick={handleReset}>
+          <RotateCcw size={14} />
+          <span>Reset</span>
+        </button>
+      </div>
+
+      <div className="form-grid">
+        <div className="field">
+          <label htmlFor="pf-product">Product Name *</label>
+          <input
+            id="pf-product"
+            type="text"
+            placeholder="e.g., Wireless Earbuds"
+            className={showError('productName') ? 'is-invalid' : ''}
+            value={values.productName}
+            onChange={(e) => handleChange('productName', e.target.value)}
+            onBlur={() => handleBlur('productName')}
+            aria-invalid={Boolean(showError('productName'))}
+          />
+          {showError('productName') && (
+            <span className="field-error">
+              <AlertCircle size={13} /> {errors.productName}
+            </span>
+          )}
+        </div>
+
+        <div className="field">
+          <label htmlFor="pf-brand">Brand *</label>
+          <input
+            id="pf-brand"
+            type="text"
+            placeholder="e.g., Sony, Samsung, Prestige"
+            className={showError('brand') ? 'is-invalid' : ''}
+            value={values.brand}
+            onChange={(e) => handleChange('brand', e.target.value)}
+            onBlur={() => handleBlur('brand')}
+            aria-invalid={Boolean(showError('brand'))}
+          />
+          {showError('brand') && (
+            <span className="field-error">
+              <AlertCircle size={13} /> {errors.brand}
+            </span>
+          )}
+        </div>
+
+        <div className="field">
+          <label htmlFor="pf-category">Category *</label>
+          <select
+            id="pf-category"
+            className={showError('category') ? 'is-invalid' : ''}
+            value={values.category}
+            onChange={(e) => handleChange('category', e.target.value)}
+            onBlur={() => handleBlur('category')}
+            aria-invalid={Boolean(showError('category'))}
+          >
+            {CATEGORIES.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+          {showError('category') && (
+            <span className="field-error">
+              <AlertCircle size={13} /> {errors.category}
+            </span>
+          )}
+        </div>
+
+        <div className="field">
+          <label htmlFor="pf-quantity">Quantity *</label>
+          <input
+            id="pf-quantity"
+            type="number"
+            min="0.01"
+            step="1"
+            placeholder="1"
+            className={showError('quantity') ? 'is-invalid' : ''}
+            value={values.quantity}
+            onChange={(e) => handleChange('quantity', e.target.value)}
+            onBlur={() => handleBlur('quantity')}
+            aria-invalid={Boolean(showError('quantity'))}
+          />
+          {showError('quantity') && (
+            <span className="field-error">
+              <AlertCircle size={13} /> {errors.quantity}
+            </span>
+          )}
+        </div>
+
+        <div className="field">
+          <label htmlFor="pf-shop">Shop / Store *</label>
+          <input
+            id="pf-shop"
+            type="text"
+            placeholder="e.g., Croma, RelMart, Amazon India"
+            className={showError('shop') ? 'is-invalid' : ''}
+            value={values.shop}
+            onChange={(e) => handleChange('shop', e.target.value)}
+            onBlur={() => handleBlur('shop')}
+            aria-invalid={Boolean(showError('shop'))}
+          />
+          {showError('shop') && (
+            <span className="field-error">
+              <AlertCircle size={13} /> {errors.shop}
+            </span>
+          )}
+        </div>
+
+        <div className="field">
+          <label htmlFor="pf-date">Purchase Date *</label>
+          <input
+            id="pf-date"
+            type="date"
+            max={getTodayIsoDate()}
+            className={showError('date') ? 'is-invalid' : ''}
+            value={values.date}
+            onChange={(e) => handleChange('date', e.target.value)}
+            onBlur={() => handleBlur('date')}
+            aria-invalid={Boolean(showError('date'))}
+          />
+          {showError('date') && (
+            <span className="field-error">
+              <AlertCircle size={13} /> {errors.date}
+            </span>
+          )}
+        </div>
+
+        <div className="field">
+          <label htmlFor="pf-price">Unit Price (₹) *</label>
+          <input
+            id="pf-price"
+            type="number"
+            min="0.01"
+            step="0.01"
+            placeholder="e.g., 1999.00"
+            className={showError('price') ? 'is-invalid' : ''}
+            value={values.price}
+            onChange={(e) => handleChange('price', e.target.value)}
+            onBlur={() => handleBlur('price')}
+            aria-invalid={Boolean(showError('price'))}
+          />
+          {showError('price') && (
+            <span className="field-error">
+              <AlertCircle size={13} /> {errors.price}
+            </span>
+          )}
+        </div>
+
+        <div className="field">
+          <label htmlFor="pf-notes">Notes (optional)</label>
+          <input
+            id="pf-notes"
+            type="text"
+            placeholder="Order ID, warranty period, or bill reference"
+            value={values.notes}
+            onChange={(e) => handleChange('notes', e.target.value)}
+          />
+        </div>
+
+        <div className="field full">
+          <label className="checkbox-row">
+            <input
+              type="checkbox"
+              checked={values.hasInvoice}
+              onChange={(e) => handleChange('hasInvoice', e.target.checked)}
+            />
+            <span>Written GST invoice / digital bill saved for this purchase</span>
+          </label>
+        </div>
+      </div>
+
+      <div className="form-total-bar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <CheckCircle2 size={18} color="var(--primary)" />
+          <span>
+            Calculated Total ({qtyNum || 0} × {formatINR(priceNum)}):{' '}
+            <strong>{formatINR(lineTotal)}</strong>
+          </span>
+        </div>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {onCancel && (
+            <button type="button" className="btn btn-secondary btn-sm" onClick={onCancel}>
+              Close
+            </button>
+          )}
+          <button type="submit" className="btn btn-primary btn-sm">
+            <Plus size={15} />
+            <span>Save Purchase</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  );
+}

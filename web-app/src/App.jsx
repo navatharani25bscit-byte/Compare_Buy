@@ -13,6 +13,7 @@ import { createSampleRecords } from './utils/comparison.js';
 
 const STORAGE_KEYS = {
   records: 'comparebuy_web_records_v1',
+  purchases: 'comparebuy_web_purchases_v1',
   wishlist: 'comparebuy_web_wishlist_v1',
   profile: 'comparebuy_web_profile_v1',
   theme: 'comparebuy_web_theme_v1',
@@ -38,6 +39,7 @@ function readStorage(key, fallback) {
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [records, setRecords] = useState(() => readStorage(STORAGE_KEYS.records, []));
+  const [purchases, setPurchases] = useState(() => readStorage(STORAGE_KEYS.purchases, []));
   const [wishlist, setWishlist] = useState(() => readStorage(STORAGE_KEYS.wishlist, []));
   const [profile, setProfile] = useState(() =>
     readStorage(STORAGE_KEYS.profile, DEFAULT_PROFILE),
@@ -64,6 +66,14 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [records]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.purchases, JSON.stringify(purchases));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [purchases]);
 
   useEffect(() => {
     try {
@@ -108,6 +118,16 @@ export default function App() {
     notify('Purchase record deleted.');
   };
 
+  const handleAddPurchase = (purchase) => {
+    setPurchases((prev) => [purchase, ...prev]);
+    notify(`Saved purchase "${purchase.productName}".`);
+  };
+
+  const handleDeletePurchase = (id) => {
+    setPurchases((prev) => prev.filter((item) => item.id !== id));
+    notify('Purchase entry deleted.');
+  };
+
   const handleAddWishlist = (item) => {
     setWishlist((prev) => [item, ...prev]);
     notify(`Added "${item.name}" to Wishlist.`);
@@ -136,6 +156,7 @@ export default function App() {
 
   const handleClearAllData = () => {
     setRecords([]);
+    setPurchases([]);
     setWishlist([]);
     setCheckedItems([]);
     setProfile(DEFAULT_PROFILE);
@@ -177,6 +198,9 @@ export default function App() {
         {activeTab === 'purchases' && (
           <RecordsView
             records={records}
+            purchases={purchases}
+            onAddPurchase={handleAddPurchase}
+            onDeletePurchase={handleDeletePurchase}
             onDeleteRecord={handleDeleteRecord}
             onInspectRecord={setSelectedRecord}
             onNavigateCompare={() => setActiveTab('compare')}
