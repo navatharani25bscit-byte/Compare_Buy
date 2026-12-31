@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import heroShoppingArt from '../assets/hero-shopping.jpg';
 import { CompareBuyLogo } from './CompareBuyLogo.jsx';
+import FeatureCards from './FeatureCards.jsx';
 import {
   CompareIllustration,
   ReceiptIllustration,
@@ -23,6 +24,7 @@ import { analyzeComparison, formatDate, formatINR } from '../utils/comparison.js
 
 export default function DashboardView({
   records,
+  wishlistCount = 0,
   onNavigate,
   onLoadSamples,
   onInspectRecord,
@@ -168,6 +170,16 @@ export default function DashboardView({
           <div className="stat-label">Avg. top value score (/100)</div>
         </div>
       </section>
+
+      {/* Animated Feature Cards */}
+      <FeatureCards
+        recordsCount={records.length}
+        wishlistCount={wishlistCount}
+        invoiceRate={
+          records.length > 0 ? Math.round((invoicesDocumented / records.length) * 100) : 0
+        }
+        onNavigate={onNavigate}
+      />
 
       {/* 3-Step Visual Journey with Custom Shopping Illustrations */}
       <section style={{ marginBottom: 8 }}>

@@ -9,6 +9,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { analyzeComparison, formatDate, formatINR } from '../utils/comparison.js';
+import FeatureCards from './FeatureCards.jsx';
 
 export default function OverviewDashboardView({
   profile,
@@ -97,6 +98,17 @@ export default function OverviewDashboardView({
           <div className="stat-label">Wishlist items</div>
         </div>
       </section>
+
+      <FeatureCards
+        recordsCount={records.length}
+        wishlistCount={wishlist.length}
+        invoiceRate={
+          records.length > 0 ? Math.round((invoicesDocumented / records.length) * 100) : 0
+        }
+        onNavigate={onNavigate}
+        title="Quick Feature Launchpad"
+        subtitle="Jump directly to comparison tools, purchase records, or Indian consumer protection guides."
+      />
 
       <section className="three-col">
         <button

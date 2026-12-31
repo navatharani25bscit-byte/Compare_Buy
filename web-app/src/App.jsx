@@ -158,6 +158,7 @@ export default function App() {
         {activeTab === 'home' && (
           <DashboardView
             records={records}
+            wishlistCount={wishlist.length}
             onNavigate={setActiveTab}
             onLoadSamples={handleLoadSamples}
             onInspectRecord={setSelectedRecord}
