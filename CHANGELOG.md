@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7ad2308] - 2026-12-31 11:50:53 IST
+
+- **Progression**: `0939df8` --> `53adbe7` --> `7ad2308`
+- **Old Commit Hash**: `0939df8`
+- **New Commit Hash**: `7ad2308`
+- **Timestamp (IST)**: `2026-12-31 11:50:53 IST`
+- **Commit Message**: `feat(ui): add animated feature cards with icons and navigation CTAs`
+
+### Progression Summary
+Added a reusable `FeatureCards.jsx` component showcasing **Product Comparison**, **Purchase Management**, and **Consumer Rights** with color-coded gradient icon badges, live metric pills, checklist highlights, and working primary/secondary navigation buttons.
+Added smooth staggered fade-up entrance, hover lift, accent bar sweep, icon spring tilt, radial glow, and arrow-slide animations in `web-app/src/index.css` with `prefers-reduced-motion` support.
+Mounted `FeatureCards` on both `Home` (`DashboardView.jsx`) and `Dashboard` (`OverviewDashboardView.jsx`) and verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1685 modules, built in 5.43s).
+
+### Keylogger Report
+A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
+Its contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [0939df8] - 2026-12-31 11:49:08 IST
 
 - **Progression**: `9753acb` --> `f546c44` --> `b56bcc0` --> `0939df8`

@@ -15,6 +15,7 @@ Responsive web application for **product price comparison**, **purchase record k
   - Interactive pre-purchase evidence checklist saved locally
 - **Original Brand Logo:** Custom SVG shopping bag + price-comparison symbol (`public/comparebuy-logo.svg` and `src/components/CompareBuyLogo.jsx`) used across the navbar, footer, hero, comparison studio, records modal, rights badge, and browser favicon.
 - **Responsive Navigation Bar & Global Search:** Two-tier navbar with the CompareBuy logo, working live search dropdown across pages/purchases/wishlist/legal rights (with clear & Escape support), menu icons for **Home**, **Dashboard**, **Purchase**, **Compare**, **Wishlist**, **Analytics**, **Legal Awareness**, and **Profile**, live count badges, and a mobile hamburger drawer.
+- **Animated Feature Cards:** Interactive cards (`src/components/FeatureCards.jsx`) for **Product Comparison**, **Purchase Management**, and **Consumer Rights** with gradient icons, live stats, staggered entrance and hover animations (respecting `prefers-reduced-motion`), and working navigation buttons.
 - **Dedicated Views:** Overview **Dashboard**, **Wishlist** price watch (`localStorage`), **Analytics** (category savings bars & GST invoice coverage), and **Profile** settings with full JSON backup export.
 - **Light & Dark Mode:** Responsive layout for desktop, tablet, and mobile devices.
 
