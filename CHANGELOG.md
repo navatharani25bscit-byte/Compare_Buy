@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [478c90a] - 2026-12-31 13:36:24 IST
+
+- **Progression**: `2e02c4c` --> `cbb9cc0` --> `478c90a`
+- **Old Commit Hash**: `2e02c4c` (changelog commit: `cbb9cc0`)
+- **New Commit Hash**: `478c90a`
+- **Timestamp (IST)**: `2026-12-31 13:36:24 IST`
+- **Commit Message**: `feat(wishlist): connect add, edit, and remove with brand, expected price, and notes`
+
+### Progression Summary
+Connected the Wishlist & Price Watch page in `web-app/src/components/WishlistView.jsx` to `App.jsx` state and `localStorage`, supporting add, edit, and remove of wishlist products with product name, brand, expected price (₹), category, preferred shop, priority, and notes.
+Wired `handleUpdateWishlist` and a `ConfirmDialog`-backed `handleDeleteWishlist`, plus search, priority filters, expected budget total, and `.history-card.is-editing` highlighting in `web-app/src/index.css`.
+Verified via `npm.cmd run build` (`vite build`: 1690 modules, built in 4.01s) and `node src/utils/comparison.test.mjs` (`ALL PRICING MATH TESTS PASSED (6 suites)`).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [2e02c4c] - 2026-12-31 12:59:34 IST
 
 - **Progression**: `09a06ca` --> `a20e522` --> `2e02c4c`
