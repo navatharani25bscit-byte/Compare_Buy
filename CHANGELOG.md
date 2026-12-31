@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [de7a294] - 2026-12-31 14:36:02 IST
+
+- **Progression**: `b271fbc` --> `c507226` --> `de7a294`
+- **Old Commit Hash**: `b271fbc` (changelog commit: `c507226`)
+- **New Commit Hash**: `de7a294`
+- **Timestamp (IST)**: `2026-12-31 14:36:02 IST`
+- **Commit Message**: `feat(profile): expand user information, preferences, and saved data management`
+
+### Progression Summary
+Extended `ProfileView.jsx` with user information (display name, email, city), comparison preferences (default GST, default warranty months, default return window, GST invoice preference, dark/light theme toggle), and saved data management (per-category counts and confirmed clearing for comparison records, purchases, wishlist, checklist; JSON full backup export and restore; clear all local data).
+Added `handleRestoreBackup` and `requestClearCategory` in `web-app/src/App.jsx`, extended `DEFAULT_PROFILE`, and added `.saved-data-row` styles in `web-app/src/index.css`.
+Verified via `npm.cmd run build` (`vite build`: 1692 modules, built in 6.33s).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [b271fbc] - 2026-12-31 14:33:25 IST
 
 - **Progression**: `8820dea` --> `e017ab0` --> `b271fbc`
