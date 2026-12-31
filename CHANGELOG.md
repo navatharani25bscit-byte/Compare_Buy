@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a6f5c4c] - 2026-12-31 12:37:56 IST
+
+- **Progression**: `734c5af` --> `a92880f` --> `a6f5c4c`
+- **Old Commit Hash**: `734c5af`
+- **New Commit Hash**: `a6f5c4c`
+- **Timestamp (IST)**: `2026-12-31 12:37:56 IST`
+- **Commit Message**: `feat(crud): edit and delete purchase records with confirmation and live stats sync`
+
+### Progression Summary
+Added accessible `web-app/src/components/ConfirmDialog.jsx` (`role="alertdialog"`, Escape-to-cancel, item-specific message) and upgraded `PurchaseForm.jsx` to support editing existing purchase entries with preserved IDs, full validation, and live discount/tax recalculation.
+Wired **Edit** buttons (modal editor) and **Delete with Confirmation** into `RecordsView.jsx`, `PurchaseHistoryView.jsx` (cards & details modal), and `App.jsx` across both logged purchases and saved comparisons.
+Updated `OverviewDashboardView.jsx` and `AnalyticsView.jsx` to include live logged purchase data alongside comparison records so every KPI, chart, category total, invoice %, and navbar badge recalculates immediately on edit or delete.
+Verified production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1689 modules, built in 5.55s).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [734c5af] - 2026-12-31 12:35:44 IST
 
 - **Progression**: `70127a8` --> `288051c` --> `734c5af`
