@@ -1,36 +1,60 @@
 import { BarChart3, CheckCircle2, IndianRupee, ReceiptText, TrendingUp } from 'lucide-react';
 import { analyzeComparison, formatINR } from '../utils/comparison.js';
 
-export default function AnalyticsView({ records, wishlist, onLoadSamples, onNavigate }) {
+export default function AnalyticsView({
+  records,
+  purchases = [],
+  wishlist,
+  onLoadSamples,
+  onNavigate,
+}) {
   const analyzed = records.map((record) => ({
     record,
     analysis: analyzeComparison(record),
   }));
 
-  const totalGap = analyzed.reduce((sum, item) => sum + item.analysis.priceDifference, 0);
-  const totalOptions = analyzed.length * 2;
-  const invoicedOptions = analyzed.reduce(
-    (sum, item) =>
-      sum + (item.analysis.optionA.hasInvoice ? 1 : 0) + (item.analysis.optionB.hasInvoice ? 1 : 0),
+  const purchaseDiscountTotal = purchases.reduce(
+    (sum, item) => sum + (Number(item.discountAmount) || 0),
     0,
   );
+  const totalGap =
+    analyzed.reduce((sum, item) => sum + item.analysis.priceDifference, 0) +
+    purchaseDiscountTotal;
+  const totalOptions = analyzed.length * 2 + purchases.length;
+  const invoicedOptions =
+    analyzed.reduce(
+      (sum, item) =>
+        sum +
+        (item.analysis.optionA.hasInvoice ? 1 : 0) +
+        (item.analysis.optionB.hasInvoice ? 1 : 0),
+      0,
+    ) + purchases.filter((item) => Boolean(item.hasInvoice)).length;
   const invoiceRate = totalOptions > 0 ? Math.round((invoicedOptions / totalOptions) * 100) : 0;
-  const riskCount = analyzed.reduce((sum, item) => sum + item.analysis.legalRisks.length, 0);
+  const riskCount =
+    analyzed.reduce((sum, item) => sum + item.analysis.legalRisks.length, 0) +
+    purchases.filter((item) => !item.hasInvoice).length;
 
   const categoryMap = new Map();
   for (const { record, analysis } of analyzed) {
-    const entry = categoryMap.get(record.category) || { count: 0, gap: 0, avgScoreSum: 0 };
+    const entry = categoryMap.get(record.category) || { count: 0, gap: 0, avgScoreSum: 0, scored: 0 };
     entry.count += 1;
     entry.gap += analysis.priceDifference;
     entry.avgScoreSum += Math.max(analysis.scoreA.total, analysis.scoreB.total);
+    entry.scored += 1;
     categoryMap.set(record.category, entry);
+  }
+  for (const p of purchases) {
+    const entry = categoryMap.get(p.category) || { count: 0, gap: 0, avgScoreSum: 0, scored: 0 };
+    entry.count += 1;
+    entry.gap += Number(p.discountAmount) || 0;
+    categoryMap.set(p.category, entry);
   }
   const categoryStats = Array.from(categoryMap.entries())
     .map(([category, info]) => ({
       category,
       count: info.count,
       gap: info.gap,
-      avgScore: info.avgScoreSum / info.count,
+      avgScore: info.scored > 0 ? info.avgScoreSum / info.scored : null,
     }))
     .sort((a, b) => b.gap - a.gap);
 
@@ -58,8 +82,8 @@ export default function AnalyticsView({ records, wishlist, onLoadSamples, onNavi
           <div className="stat-icon">
             <BarChart3 size={19} />
           </div>
-          <div className="stat-value">{records.length}</div>
-          <div className="stat-label">Total comparisons logged</div>
+          <div className="stat-value">{records.length + purchases.length}</div>
+          <div className="stat-label">Total records tracked</div>
         </div>
         <div className="card stat-card">
           <div className="stat-icon" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}>
@@ -84,7 +108,7 @@ export default function AnalyticsView({ records, wishlist, onLoadSamples, onNavi
         </div>
       </section>
 
-      {records.length === 0 ? (
+      {records.length === 0 && purchases.length === 0 ? (
         <div className="card empty-state">
           <BarChart3 size={40} color="var(--text-muted)" />
           <h2 className="card-title">No analytics data yet</h2>
@@ -170,7 +194,9 @@ export default function AnalyticsView({ records, wishlist, onLoadSamples, onNavi
                     <tr key={item.category}>
                       <td>{item.category}</td>
                       <td className="num">{item.count}</td>
-                      <td className="num">{item.avgScore.toFixed(1)} / 100</td>
+                      <td className="num">
+                        {item.avgScore != null ? `${item.avgScore.toFixed(1)} / 100` : '—'}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

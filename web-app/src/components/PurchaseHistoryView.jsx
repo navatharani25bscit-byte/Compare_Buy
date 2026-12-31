@@ -8,6 +8,7 @@ import {
   FileJson,
   Filter,
   History,
+  Pencil,
   Plus,
   ReceiptText,
   RotateCcw,
@@ -202,7 +203,7 @@ function normalizeHistoryItem(entry) {
   };
 }
 
-function HistoryDetailModal({ item, onClose, onDelete, onNotify }) {
+function HistoryDetailModal({ item, onClose, onEdit, onDelete, onNotify }) {
   if (!item) return null;
 
   const handleCopy = async () => {
@@ -320,17 +321,32 @@ function HistoryDetailModal({ item, onClose, onDelete, onNotify }) {
               <Copy size={15} />
               <span>Copy Summary</span>
             </button>
-            <button
-              type="button"
-              className="btn btn-danger-soft btn-sm"
-              onClick={() => {
-                onDelete(item);
-                onClose();
-              }}
-            >
-              <Trash2 size={15} />
-              <span>Delete Record</span>
-            </button>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {item.type === 'purchase' && onEdit && (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => {
+                    onClose();
+                    onEdit(item.raw);
+                  }}
+                >
+                  <Pencil size={14} />
+                  <span>Edit Record</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className="btn btn-danger-soft btn-sm"
+                onClick={() => {
+                  onClose();
+                  onDelete(item);
+                }}
+              >
+                <Trash2 size={15} />
+                <span>Delete Record</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -341,6 +357,7 @@ function HistoryDetailModal({ item, onClose, onDelete, onNotify }) {
 export default function PurchaseHistoryView({
   purchases = [],
   records = [],
+  onEditPurchase,
   onDeletePurchase,
   onDeleteRecord,
   onInspectComparison,
@@ -443,9 +460,9 @@ export default function PurchaseHistoryView({
 
   const handleDelete = (item) => {
     if (item.type === 'purchase') {
-      onDeletePurchase?.(item.id);
+      onDeletePurchase?.(item.id, item.title);
     } else {
-      onDeleteRecord?.(item.id);
+      onDeleteRecord?.(item.id, item.title);
     }
   };
 
@@ -817,7 +834,18 @@ export default function PurchaseHistoryView({
                 <span className={`badge ${item.hasInvoice ? 'badge-success' : 'badge-danger'}`}>
                   {item.invoiceBadge || (item.hasInvoice ? 'GST Invoice' : 'No Invoice')}
                 </span>
-                <div style={{ display: 'flex', gap: 8 }}>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  {item.type === 'purchase' && onEditPurchase && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      aria-label={`Edit ${item.title}`}
+                      onClick={() => onEditPurchase(item.raw)}
+                    >
+                      <Pencil size={14} />
+                      <span>Edit</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="btn btn-secondary btn-sm"
@@ -848,6 +876,7 @@ export default function PurchaseHistoryView({
       <HistoryDetailModal
         item={selectedItem}
         onClose={() => setSelectedItem(null)}
+        onEdit={onEditPurchase}
         onDelete={handleDelete}
         onNotify={onNotify}
       />

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { AlertCircle, Calculator, Plus, RotateCcw } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AlertCircle, Calculator, Plus, RotateCcw, Save } from 'lucide-react';
 import { CATEGORIES } from '../data/consumerRights.js';
 import { formatINR } from '../utils/comparison.js';
 
@@ -109,10 +109,40 @@ function validatePurchase(values) {
   return errors;
 }
 
-export default function PurchaseForm({ onAddPurchase, onCancel }) {
-  const [values, setValues] = useState(createInitialValues);
+function toFormValues(initialPurchase) {
+  if (!initialPurchase) return createInitialValues();
+  return {
+    productName: initialPurchase.productName ?? '',
+    brand: initialPurchase.brand ?? '',
+    category: initialPurchase.category || CATEGORIES[0],
+    quantity: String(initialPurchase.quantity ?? '1'),
+    shop: initialPurchase.shop ?? '',
+    date: initialPurchase.date || getTodayIsoDate(),
+    price: initialPurchase.price != null ? String(initialPurchase.price) : '',
+    discountPercent:
+      initialPurchase.discountPercent != null ? String(initialPurchase.discountPercent) : '0',
+    taxPercent: initialPurchase.taxPercent != null ? String(initialPurchase.taxPercent) : '0',
+    hasInvoice: Boolean(initialPurchase.hasInvoice),
+    notes: initialPurchase.notes ?? '',
+  };
+}
+
+export default function PurchaseForm({
+  onAddPurchase,
+  onSavePurchase,
+  initialPurchase = null,
+  onCancel,
+}) {
+  const isEditing = Boolean(initialPurchase);
+  const [values, setValues] = useState(() => toFormValues(initialPurchase));
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    setValues(toFormValues(initialPurchase));
+    setTouched({});
+    setSubmitted(false);
+  }, [initialPurchase]);
 
   const errors = validatePurchase(values);
   const showError = (field) => (submitted || touched[field]) && errors[field];
@@ -128,7 +158,7 @@ export default function PurchaseForm({ onAddPurchase, onCancel }) {
   };
 
   const handleReset = () => {
-    setValues(createInitialValues());
+    setValues(toFormValues(initialPurchase));
     setTouched({});
     setSubmitted(false);
   };
@@ -138,8 +168,8 @@ export default function PurchaseForm({ onAddPurchase, onCancel }) {
     setSubmitted(true);
     if (Object.keys(errors).length > 0) return;
 
-    onAddPurchase({
-      id: `buy-${Date.now()}`,
+    const payload = {
+      id: isEditing ? initialPurchase.id : `buy-${Date.now()}`,
       productName: values.productName.trim(),
       brand: values.brand.trim(),
       category: values.category,
@@ -157,9 +187,19 @@ export default function PurchaseForm({ onAddPurchase, onCancel }) {
       effectiveUnitCost: breakdown.effectiveUnitCost,
       hasInvoice: Boolean(values.hasInvoice),
       notes: values.notes.trim(),
-      createdAt: new Date().toISOString(),
-    });
-    handleReset();
+      createdAt: isEditing ? initialPurchase.createdAt : new Date().toISOString(),
+      updatedAt: isEditing ? new Date().toISOString() : undefined,
+    };
+
+    if (isEditing && onSavePurchase) {
+      onSavePurchase(payload);
+    } else if (onAddPurchase) {
+      onAddPurchase(payload);
+    }
+
+    if (!isEditing) {
+      handleReset();
+    }
   };
 
   return (
@@ -174,13 +214,16 @@ export default function PurchaseForm({ onAddPurchase, onCancel }) {
         }}
       >
         <div>
-          <span className="badge badge-primary" style={{ marginBottom: 6 }}>
-            Add Purchase Entry
+          <span className={`badge ${isEditing ? 'badge-warning' : 'badge-primary'}`} style={{ marginBottom: 6 }}>
+            {isEditing ? 'Edit Purchase Entry' : 'Add Purchase Entry'}
           </span>
-          <h2 className="card-title">Log a New Purchase</h2>
+          <h2 className="card-title">
+            {isEditing ? `Update "${initialPurchase.productName}"` : 'Log a New Purchase'}
+          </h2>
           <p className="card-muted">
-            Record product details with discount and tax (GST) to see the live final amount and
-            calculation breakdown.
+            {isEditing
+              ? 'Modify any field below — totals, dashboard charts, and analytics update immediately on save.'
+              : 'Record product details with discount and tax (GST) to see the live final amount and calculation breakdown.'}
           </p>
         </div>
         <button type="button" className="btn btn-secondary btn-sm" onClick={handleReset}>
@@ -455,8 +498,8 @@ export default function PurchaseForm({ onAddPurchase, onCancel }) {
             </button>
           )}
           <button type="submit" className="btn btn-primary btn-sm">
-            <Plus size={15} />
-            <span>Save Purchase</span>
+            {isEditing ? <Save size={15} /> : <Plus size={15} />}
+            <span>{isEditing ? 'Update Purchase' : 'Save Purchase'}</span>
           </button>
         </div>
       </div>

@@ -18,6 +18,7 @@ import FeatureCards from './FeatureCards.jsx';
 export default function OverviewDashboardView({
   profile,
   records,
+  purchases = [],
   wishlist,
   onNavigate,
   onInspectRecord,
@@ -28,8 +29,8 @@ export default function OverviewDashboardView({
     analysis: analyzeComparison(record),
   }));
 
-  // Real saved-data aggregations
-  const totalSpending = analyzed.reduce((sum, item) => {
+  // Real saved-data aggregations (comparisons + logged purchases)
+  const comparisonSpending = analyzed.reduce((sum, item) => {
     const rec = item.analysis.recommendedOption;
     const bestCost = rec
       ? rec.totalCost
@@ -37,22 +38,30 @@ export default function OverviewDashboardView({
     return sum + bestCost;
   }, 0);
 
-  const avgSpending = analyzed.length > 0 ? totalSpending / analyzed.length : 0;
-  const totalSavingsGap = analyzed.reduce(
-    (sum, item) => sum + item.analysis.priceDifference,
+  const loggedPurchaseSpend = purchases.reduce(
+    (sum, item) =>
+      sum + (Number(item.totalAmount) || Number(item.price) * Number(item.quantity) || 0),
     0,
   );
+
+  const totalSpending = comparisonSpending + loggedPurchaseSpend;
+  const totalSavedEntries = analyzed.length + purchases.length;
+  const avgSpending = totalSavedEntries > 0 ? totalSpending / totalSavedEntries : 0;
+  const totalSavingsGap =
+    analyzed.reduce((sum, item) => sum + item.analysis.priceDifference, 0) +
+    purchases.reduce((sum, item) => sum + (Number(item.discountAmount) || 0), 0);
   const higherBaseline = totalSpending + totalSavingsGap;
   const savingsPercent = higherBaseline > 0 ? (totalSavingsGap / higherBaseline) * 100 : 0;
 
-  const totalOptions = analyzed.length * 2;
-  const invoicedOptions = analyzed.reduce(
-    (sum, item) =>
-      sum +
-      (item.analysis.optionA.hasInvoice ? 1 : 0) +
-      (item.analysis.optionB.hasInvoice ? 1 : 0),
-    0,
-  );
+  const totalOptions = analyzed.length * 2 + purchases.length;
+  const invoicedOptions =
+    analyzed.reduce(
+      (sum, item) =>
+        sum +
+        (item.analysis.optionA.hasInvoice ? 1 : 0) +
+        (item.analysis.optionB.hasInvoice ? 1 : 0),
+      0,
+    ) + purchases.filter((item) => Boolean(item.hasInvoice)).length;
   const warrantyOptions = analyzed.reduce(
     (sum, item) =>
       sum +
@@ -90,6 +99,10 @@ export default function OverviewDashboardView({
       record.category,
       (categorySpendMap.get(record.category) || 0) + spend,
     );
+  }
+  for (const p of purchases) {
+    const spend = Number(p.totalAmount) || Number(p.price) * Number(p.quantity) || 0;
+    categorySpendMap.set(p.category, (categorySpendMap.get(p.category) || 0) + spend);
   }
   const categoryTotals = Array.from(categorySpendMap.entries())
     .map(([category, spend]) => ({ category, spend }))
@@ -138,10 +151,10 @@ export default function OverviewDashboardView({
           <div className="stat-icon">
             <Wallet size={20} />
           </div>
-          <div className="stat-value">{formatINR(totalSpending)}</div>
-          <div className="stat-label">Total spending (recommended)</div>
+          <div className="stat-value">{totalSpending > 0 ? formatINR(totalSpending) : '₹0.00'}</div>
+          <div className="stat-label">Total spending</div>
           <div className="kpi-meta">
-            Avg. {records.length > 0 ? formatINR(avgSpending) : '₹0'} per record
+            Avg. {totalSavedEntries > 0 ? formatINR(avgSpending) : '₹0'} per record
           </div>
         </div>
 
@@ -160,10 +173,10 @@ export default function OverviewDashboardView({
           <div className="stat-icon" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
             <FolderOpen size={20} />
           </div>
-          <div className="stat-value">{records.length}</div>
-          <div className="stat-label">Saved purchase comparisons</div>
+          <div className="stat-value">{totalSavedEntries}</div>
+          <div className="stat-label">Saved purchase records</div>
           <div className="kpi-meta">
-            {totalOptions} offers · {wishlist.length} wishlist
+            {purchases.length} logged · {records.length} compared
           </div>
         </div>
 
@@ -179,7 +192,7 @@ export default function OverviewDashboardView({
         </div>
       </section>
 
-      {records.length === 0 ? (
+      {totalSavedEntries === 0 ? (
         <section className="card empty-state">
           <BarChart3 size={44} color="var(--primary)" />
           <h2 className="card-title" style={{ fontSize: '1.2rem' }}>

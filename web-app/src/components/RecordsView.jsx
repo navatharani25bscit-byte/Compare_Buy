@@ -4,6 +4,7 @@ import {
   Download,
   FileJson,
   FolderOpen,
+  Pencil,
   Plus,
   Search,
   ShoppingBag,
@@ -177,6 +178,7 @@ export default function RecordsView({
   records,
   purchases = [],
   onAddPurchase,
+  onEditPurchase,
   onDeletePurchase,
   onDeleteRecord,
   onInspectRecord,
@@ -351,14 +353,24 @@ export default function RecordsView({
                       </span>
                     </td>
                     <td className="num">
-                      <button
-                        type="button"
-                        className="btn btn-danger-soft btn-sm"
-                        aria-label={`Delete ${item.productName}`}
-                        onClick={() => onDeletePurchase?.(item.id)}
-                      >
-                        <Trash2 size={14} />
-                      </button>
+                      <div style={{ display: 'inline-flex', gap: 6 }}>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          aria-label={`Edit ${item.productName}`}
+                          onClick={() => onEditPurchase?.(item)}
+                        >
+                          <Pencil size={14} />
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-danger-soft btn-sm"
+                          aria-label={`Delete ${item.productName}`}
+                          onClick={() => onDeletePurchase?.(item.id, item.productName)}
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -470,7 +482,7 @@ export default function RecordsView({
                       type="button"
                       className="btn btn-danger-soft btn-sm"
                       aria-label={`Delete ${record.title}`}
-                      onClick={() => onDeleteRecord(record.id)}
+                      onClick={() => onDeleteRecord(record.id, record.title)}
                     >
                       <Trash2 size={15} />
                     </button>

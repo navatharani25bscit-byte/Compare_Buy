@@ -5,6 +5,9 @@ import OverviewDashboardView from './components/OverviewDashboardView.jsx';
 import CompareView from './components/CompareView.jsx';
 import RecordsView, { RecordDetailModal } from './components/RecordsView.jsx';
 import PurchaseHistoryView, { createSamplePurchases } from './components/PurchaseHistoryView.jsx';
+import PurchaseForm from './components/PurchaseForm.jsx';
+import ConfirmDialog from './components/ConfirmDialog.jsx';
+import { X } from 'lucide-react';
 import WishlistView from './components/WishlistView.jsx';
 import AnalyticsView from './components/AnalyticsView.jsx';
 import RightsView from './components/RightsView.jsx';
@@ -48,6 +51,8 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(() => readStorage(STORAGE_KEYS.theme, false));
   const [checkedItems, setCheckedItems] = useState(() => readStorage(STORAGE_KEYS.checklist, []));
   const [selectedRecord, setSelectedRecord] = useState(null);
+  const [editingPurchase, setEditingPurchase] = useState(null);
+  const [confirmState, setConfirmState] = useState(null);
   const [toast, setToast] = useState('');
   const toastTimerRef = useRef(null);
 
@@ -114,19 +119,46 @@ export default function App() {
     setRecords((prev) => [record, ...prev.filter((item) => item.id !== record.id)]);
   };
 
-  const handleDeleteRecord = (id) => {
-    setRecords((prev) => prev.filter((item) => item.id !== id));
-    notify('Purchase record deleted.');
+  const handleDeleteRecord = (id, label) => {
+    const title = label || records.find((item) => item.id === id)?.title || 'this comparison';
+    setConfirmState({
+      title: 'Delete Comparison Record?',
+      message: `Are you sure you want to delete "${title}"? Dashboard spending, savings gaps, and analytics will update automatically.`,
+      confirmLabel: 'Delete Comparison',
+      onConfirm: () => {
+        setRecords((prev) => prev.filter((item) => item.id !== id));
+        setSelectedRecord((prev) => (prev?.id === id ? null : prev));
+        setConfirmState(null);
+        notify(`Deleted "${title}". Statistics updated.`);
+      },
+    });
   };
 
   const handleAddPurchase = (purchase) => {
     setPurchases((prev) => [purchase, ...prev]);
-    notify(`Saved purchase "${purchase.productName}".`);
+    notify(`Saved purchase "${purchase.productName}". Statistics updated.`);
   };
 
-  const handleDeletePurchase = (id) => {
-    setPurchases((prev) => prev.filter((item) => item.id !== id));
-    notify('Purchase entry deleted.');
+  const handleUpdatePurchase = (updated) => {
+    setPurchases((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
+    setEditingPurchase(null);
+    notify(`Updated "${updated.productName}". Statistics recalculated.`);
+  };
+
+  const handleDeletePurchase = (id, label) => {
+    const title =
+      label || purchases.find((item) => item.id === id)?.productName || 'this purchase';
+    setConfirmState({
+      title: 'Delete Purchase Record?',
+      message: `Are you sure you want to delete "${title}"? Total spending, discounts, tax totals, and charts will recalculate automatically.`,
+      confirmLabel: 'Delete Purchase',
+      onConfirm: () => {
+        setPurchases((prev) => prev.filter((item) => item.id !== id));
+        setEditingPurchase((prev) => (prev?.id === id ? null : prev));
+        setConfirmState(null);
+        notify(`Deleted "${title}". Statistics updated.`);
+      },
+    });
   };
 
   const handleAddWishlist = (item) => {
@@ -201,6 +233,7 @@ export default function App() {
           <OverviewDashboardView
             profile={profile}
             records={records}
+            purchases={purchases}
             wishlist={wishlist}
             onNavigate={setActiveTab}
             onInspectRecord={setSelectedRecord}
@@ -212,6 +245,7 @@ export default function App() {
             records={records}
             purchases={purchases}
             onAddPurchase={handleAddPurchase}
+            onEditPurchase={setEditingPurchase}
             onDeletePurchase={handleDeletePurchase}
             onDeleteRecord={handleDeleteRecord}
             onInspectRecord={setSelectedRecord}
@@ -224,6 +258,7 @@ export default function App() {
           <PurchaseHistoryView
             purchases={purchases}
             records={records}
+            onEditPurchase={setEditingPurchase}
             onDeletePurchase={handleDeletePurchase}
             onDeleteRecord={handleDeleteRecord}
             onInspectComparison={setSelectedRecord}
@@ -246,6 +281,7 @@ export default function App() {
         {activeTab === 'analytics' && (
           <AnalyticsView
             records={records}
+            purchases={purchases}
             wishlist={wishlist}
             onLoadSamples={handleLoadSamples}
             onNavigate={setActiveTab}
@@ -273,6 +309,50 @@ export default function App() {
         onClose={() => setSelectedRecord(null)}
         onDelete={handleDeleteRecord}
         onNotify={notify}
+      />
+
+      {editingPurchase && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Edit ${editingPurchase.productName}`}
+          onClick={() => setEditingPurchase(null)}
+        >
+          <div
+            className="modal-panel"
+            style={{ maxWidth: 820 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-header" style={{ marginBottom: 12 }}>
+              <h2 className="page-title" style={{ fontSize: '1.2rem' }}>
+                Edit Purchase Record
+              </h2>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Close edit modal"
+                onClick={() => setEditingPurchase(null)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <PurchaseForm
+              initialPurchase={editingPurchase}
+              onSavePurchase={handleUpdatePurchase}
+              onCancel={() => setEditingPurchase(null)}
+            />
+          </div>
+        </div>
+      )}
+
+      <ConfirmDialog
+        open={Boolean(confirmState)}
+        title={confirmState?.title}
+        message={confirmState?.message}
+        confirmLabel={confirmState?.confirmLabel}
+        onConfirm={confirmState?.onConfirm}
+        onCancel={() => setConfirmState(null)}
       />
 
       {toast && (

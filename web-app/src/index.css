@@ -965,6 +965,30 @@ textarea {
   color: var(--danger);
 }
 
+.btn-danger-solid {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger-solid:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.confirm-panel {
+  max-width: 460px;
+}
+
+.confirm-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
 .btn-sm {
   padding: 7px 12px;
   font-size: 0.82rem;
