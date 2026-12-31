@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3ab7bcc] - 2026-12-31 12:53:13 IST
+
+- **Progression**: `a843074` --> `71be09c` --> `3ab7bcc`
+- **Old Commit Hash**: `a843074`
+- **New Commit Hash**: `3ab7bcc`
+- **Timestamp (IST)**: `2026-12-31 12:53:13 IST`
+- **Commit Message**: `feat(math): paise-accurate unit price, discount, tax, total, and diff math`
+
+### Progression Summary
+Centralized financial calculations in `web-app/src/utils/comparison.js` with `roundCurrency()` (2-decimal paise rounding avoiding IEEE 754 drift), `calculatePurchaseBreakdown()`, and `calculatePriceDifferences()`.
+Updated `PurchaseForm.jsx` to reuse `calculatePurchaseBreakdown()` and updated `CompareView.jsx` to add a **Price Basis** selector (`Pack / Total price` vs `Per-unit price`), Subtotal/Taxable rows, **Total Price Difference** (`+₹X.XX` / `+X%` & savings vs highest), and **Unit Price Difference** (`+₹X.XX / unit`).
+Added `web-app/src/utils/comparison.test.mjs` covering rounding, purchase breakdowns, 100% discount edges, pack-vs-unit basis, multi-item price spreads, and sample records.
+Verified via `node greatest/web-app/src/utils/comparison.test.mjs` (`ALL PRICING MATH TESTS PASSED (6 suites)`) and `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1689 modules, built in 5.47s).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [a843074] - 2026-12-31 12:41:04 IST
 
 - **Progression**: `a6f5c4c` --> `a5198bd` --> `a843074`

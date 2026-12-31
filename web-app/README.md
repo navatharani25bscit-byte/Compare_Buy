@@ -28,6 +28,14 @@ npm install
 npm run dev
 ```
 
+## Verification
+
+```bash
+cd web-app
+node src/utils/comparison.test.mjs
+npm run build
+```
+
 ## Production Build
 
 ```bash
