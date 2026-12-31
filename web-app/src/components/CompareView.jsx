@@ -8,6 +8,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { CATEGORIES } from '../data/consumerRights.js';
+import { CompareBuyLogo } from './CompareBuyLogo.jsx';
 import {
   analyzeComparison,
   createEmptyComparison,
@@ -365,6 +366,9 @@ export default function CompareView({ onSaveRecord, onNotify }) {
               <div>
                 <div
                   style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 8,
                     fontSize: '0.74rem',
                     fontWeight: 700,
                     textTransform: 'uppercase',
@@ -373,7 +377,8 @@ export default function CompareView({ onSaveRecord, onNotify }) {
                     marginBottom: 4,
                   }}
                 >
-                  Live Side-by-Side Result
+                  <CompareBuyLogo size={20} />
+                  <span>Live Side-by-Side Result</span>
                 </div>
                 <h2 className="card-title">
                   {analysis.recommendedSide === 'Tie'

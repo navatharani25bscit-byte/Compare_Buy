@@ -5,7 +5,6 @@ import {
   ChevronUp,
   ExternalLink,
   Gavel,
-  Scale,
   ShieldCheck,
 } from 'lucide-react';
 import {
@@ -16,6 +15,7 @@ import {
   REDRESSAL_STEPS,
   STATUTORY_RIGHTS,
 } from '../data/consumerRights.js';
+import { CompareBuyLogo } from './CompareBuyLogo.jsx';
 
 export default function RightsView({ checkedItems, onToggleCheck }) {
   const [openFlag, setOpenFlag] = useState(0);
@@ -30,8 +30,8 @@ export default function RightsView({ checkedItems, onToggleCheck }) {
             Jurisdiction Rules.
           </p>
         </div>
-        <span className="badge badge-primary">
-          <Scale size={14} />
+        <span className="badge badge-primary" style={{ padding: '6px 12px', gap: 7 }}>
+          <CompareBuyLogo size={20} />
           <span>CPA 2019</span>
         </span>
       </div>

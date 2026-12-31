@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { CATEGORIES } from '../data/consumerRights.js';
+import { CompareBuyLogo } from './CompareBuyLogo.jsx';
 import {
   analyzeComparison,
   buildPlainTextSummary,
@@ -42,14 +43,17 @@ export function RecordDetailModal({ record, onClose, onDelete, onNotify }) {
     >
       <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <div>
-            <div className="badge badge-primary" style={{ marginBottom: 6 }}>
-              {record.category}
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+            <CompareBuyLogo size={38} className="cb-logo-shadow" />
+            <div>
+              <div className="badge badge-primary" style={{ marginBottom: 6 }}>
+                {record.category}
+              </div>
+              <h2 className="page-title" style={{ fontSize: '1.35rem' }}>
+                {record.title}
+              </h2>
+              <p className="card-muted">Saved on {formatDate(record.createdAt)}</p>
             </div>
-            <h2 className="page-title" style={{ fontSize: '1.35rem' }}>
-              {record.title}
-            </h2>
-            <p className="card-muted">Saved on {formatDate(record.createdAt)}</p>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close modal">
             <X size={18} />

@@ -8,12 +8,12 @@ import {
   ReceiptText,
   Scale,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
   ChevronRight,
   ExternalLink,
 } from 'lucide-react';
 import heroShoppingArt from '../assets/hero-shopping.jpg';
+import { CompareBuyLogo } from './CompareBuyLogo.jsx';
 import {
   CompareIllustration,
   ReceiptIllustration,
@@ -56,7 +56,7 @@ export default function DashboardView({
       <section className="hero-premium">
         <div>
           <div className="hero-welcome-pill">
-            <Sparkles size={14} />
+            <CompareBuyLogo size={20} />
             <span>Welcome to CompareBuy • Legal Awareness</span>
           </div>
 
@@ -351,7 +351,7 @@ export default function DashboardView({
 
         {recent.length === 0 ? (
           <div className="empty-state">
-            <Scale size={36} color="var(--text-muted)" />
+            <CompareBuyLogo size={48} className="cb-logo-shadow" />
             <h3 className="card-title">Your comparison log is ready</h3>
             <p className="card-muted">
               Add your first two product options or load realistic sample records to preview the

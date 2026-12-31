@@ -1,11 +1,11 @@
-import { Scale } from 'lucide-react';
+import { CompareBuyLogo } from './CompareBuyLogo.jsx';
 
 export default function Footer({ onNavigate }) {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Scale size={16} color="var(--primary)" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <CompareBuyLogo size={26} />
           <span>
             <strong>CompareBuy — Legal Awareness</strong> · Offline-first consumer comparison &amp;
             CPA 2019 educational tool.

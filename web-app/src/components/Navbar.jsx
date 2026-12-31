@@ -1,5 +1,4 @@
 import {
-  Scale,
   LayoutDashboard,
   ArrowLeftRight,
   FolderOpen,
@@ -7,6 +6,7 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
+import { CompareBuyWordmark } from './CompareBuyLogo.jsx';
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', shortLabel: 'Home', icon: LayoutDashboard },
@@ -25,13 +25,7 @@ export default function Navbar({ activeTab, onChangeTab, darkMode, onToggleTheme
           onClick={() => onChangeTab('dashboard')}
           aria-label="CompareBuy Legal Awareness Home"
         >
-          <div className="brand-mark">
-            <Scale size={21} strokeWidth={2.2} />
-          </div>
-          <div>
-            <div className="brand-title">CompareBuy</div>
-            <div className="brand-subtitle">Legal Awareness</div>
-          </div>
+          <CompareBuyWordmark size={40} subtitle="Legal Awareness" />
         </button>
 
         <nav className="nav-links" aria-label="Primary">
