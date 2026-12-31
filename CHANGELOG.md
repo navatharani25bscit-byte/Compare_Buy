@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a843074] - 2026-12-31 12:41:04 IST
+
+- **Progression**: `a6f5c4c` --> `a5198bd` --> `a843074`
+- **Old Commit Hash**: `a6f5c4c`
+- **New Commit Hash**: `a843074`
+- **Timestamp (IST)**: `2026-12-31 12:41:04 IST`
+- **Commit Message**: `feat(compare): compare 2-4 products side by side by brand, shop, qty, and price`
+
+### Progression Summary
+Upgraded `web-app/src/components/CompareView.jsx` to compare **2 to 4 products side by side** (enforcing at least two products) with explicit **Product Name**, **Brand**, **Shop / Store**, **Quantity**, **Unit**, **Price / MRP (₹)**, **Discount %**, **Tax / GST %**, **Shipping / Fee**, **Warranty**, **Return Window**, and **GST Invoice** fields.
+Built a live **Side-by-Side Comparison Matrix** with score bars, automatic **Lowest Total**, **Lowest Unit Price**, and **Best Value** highlights, consumer protection risk flags, **Add Product** / **Remove**, **Swap 1 & 2**, and **Load 3-Product Sample**.
+Added responsive multi-column grid and matrix styles (`.compare-cols-grid`, `.compare-col-card`, `.cell-best`, `.meta-3-grid`) in `web-app/src/index.css` and verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1689 modules, built in 4.94s).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [a6f5c4c] - 2026-12-31 12:37:56 IST
 
 - **Progression**: `734c5af` --> `a92880f` --> `a6f5c4c`
