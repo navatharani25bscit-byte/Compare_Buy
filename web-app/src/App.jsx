@@ -4,6 +4,7 @@ import DashboardView from './components/DashboardView.jsx';
 import OverviewDashboardView from './components/OverviewDashboardView.jsx';
 import CompareView from './components/CompareView.jsx';
 import RecordsView, { RecordDetailModal } from './components/RecordsView.jsx';
+import PurchaseHistoryView, { createSamplePurchases } from './components/PurchaseHistoryView.jsx';
 import WishlistView from './components/WishlistView.jsx';
 import AnalyticsView from './components/AnalyticsView.jsx';
 import RightsView from './components/RightsView.jsx';
@@ -138,6 +139,16 @@ export default function App() {
     notify('Removed item from Wishlist.');
   };
 
+  const handleLoadSamplePurchases = () => {
+    const samples = createSamplePurchases();
+    setPurchases((prev) => {
+      const existingIds = new Set(prev.map((item) => item.id));
+      const fresh = samples.filter((item) => !existingIds.has(item.id));
+      return [...fresh, ...prev];
+    });
+    notify('Loaded sample purchase history records.');
+  };
+
   const handleLoadSamples = () => {
     const samples = createSampleRecords();
     setRecords((prev) => {
@@ -171,6 +182,7 @@ export default function App() {
         darkMode={darkMode}
         onToggleTheme={() => setDarkMode((prev) => !prev)}
         records={records}
+        purchases={purchases}
         wishlist={wishlist}
         onInspectRecord={setSelectedRecord}
       />
@@ -205,6 +217,18 @@ export default function App() {
             onInspectRecord={setSelectedRecord}
             onNavigateCompare={() => setActiveTab('compare')}
             onLoadSamples={handleLoadSamples}
+            onNotify={notify}
+          />
+        )}
+        {activeTab === 'history' && (
+          <PurchaseHistoryView
+            purchases={purchases}
+            records={records}
+            onDeletePurchase={handleDeletePurchase}
+            onDeleteRecord={handleDeleteRecord}
+            onInspectComparison={setSelectedRecord}
+            onLoadSamplePurchases={handleLoadSamplePurchases}
+            onNavigateAddPurchase={() => setActiveTab('purchases')}
             onNotify={notify}
           />
         )}

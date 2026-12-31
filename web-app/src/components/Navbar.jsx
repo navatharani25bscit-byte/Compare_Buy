@@ -3,6 +3,7 @@ import {
   ArrowLeftRight,
   BarChart3,
   Heart,
+  History,
   Home,
   LayoutDashboard,
   Menu,
@@ -20,7 +21,8 @@ import { CompareBuyWordmark } from './CompareBuyLogo.jsx';
 export const NAV_ITEMS = [
   { id: 'home', label: 'Home', icon: Home, keywords: 'welcome landing start' },
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, keywords: 'overview summary kpi' },
-  { id: 'purchases', label: 'Purchase', icon: ShoppingBag, keywords: 'records history invoices export csv' },
+  { id: 'purchases', label: 'Purchase', icon: ShoppingBag, keywords: 'add form log buy invoice' },
+  { id: 'history', label: 'History', icon: History, keywords: 'saved records archive sort filter search' },
   { id: 'compare', label: 'Compare', icon: ArrowLeftRight, keywords: 'price calculator side by side gst' },
   { id: 'wishlist', label: 'Wishlist', icon: Heart, keywords: 'saved watch target budget' },
   { id: 'analytics', label: 'Analytics', icon: BarChart3, keywords: 'charts savings stats compliance' },
@@ -34,6 +36,7 @@ export default function Navbar({
   darkMode,
   onToggleTheme,
   records = [],
+  purchases = [],
   wishlist = [],
   onInspectRecord,
 }) {
@@ -80,6 +83,25 @@ export default function Navbar({
           subtitle: `Go to ${item.label}`,
           onSelect: () => {
             onChangeTab(item.id);
+            setMenuOpen(false);
+          },
+        });
+      }
+    }
+
+    for (const p of purchases) {
+      const hay = [p.productName, p.brand, p.category, p.shop, p.notes]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      if (hay.includes(q)) {
+        results.push({
+          key: `buy-${p.id}`,
+          group: 'History',
+          title: p.productName,
+          subtitle: `${p.brand} · ${p.shop} · ${p.category}`,
+          onSelect: () => {
+            onChangeTab('history');
             setMenuOpen(false);
           },
         });
@@ -168,7 +190,7 @@ export default function Navbar({
     }
 
     return results.slice(0, 8);
-  }, [query, records, wishlist, onChangeTab, onInspectRecord]);
+  }, [query, purchases, records, wishlist, onChangeTab, onInspectRecord]);
 
   const selectResult = (result) => {
     result.onSelect();
@@ -319,6 +341,9 @@ export default function Navbar({
               <span>{label}</span>
               {id === 'wishlist' && wishlist.length > 0 && (
                 <span className="rail-pill">{wishlist.length}</span>
+              )}
+              {id === 'history' && purchases.length + records.length > 0 && (
+                <span className="rail-pill">{purchases.length + records.length}</span>
               )}
               {id === 'purchases' && records.length > 0 && (
                 <span className="rail-pill">{records.length}</span>
