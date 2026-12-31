@@ -12,44 +12,68 @@ export const CATEGORIES = [
 export const STATUTORY_RIGHTS = [
   {
     id: 'safety',
+    icon: 'ShieldCheck',
+    tone: 'primary',
     title: 'Right to Safety',
     summary:
       'Protection against goods, services, or hazardous products that endanger life, health, or property.',
+    example:
+      'A heater with frayed wiring or packaged food past its expiry date must not be sold as safe for use.',
     tip: 'Verify BIS/ISI, FSSAI, or safety certifications on appliances, food, and electronics before checkout.',
   },
   {
     id: 'informed',
+    icon: 'Info',
+    tone: 'gold',
     title: 'Right to be Informed',
     summary:
       'Clear disclosure of quality, quantity, potency, purity, standard, MRP, manufacturing date, and total price.',
+    example:
+      'The seller must disclose full landed cost, GST, shipping fees, expiry, and manufacturer details before payment.',
     tip: 'Always capture a screenshot showing full pricing, GST, delivery fees, and seller details.',
   },
   {
     id: 'choose',
+    icon: 'ListChecks',
+    tone: 'accent',
     title: 'Right to Choose',
     summary:
       'Access to a variety of goods and services at competitive prices without forced bundling or pressure.',
+    example:
+      'You may pick between brands, pack sizes, and sellers without being forced to buy an unwanted add-on.',
     tip: 'Compare at least two sellers side by side using effective unit cost rather than headline discounts.',
   },
   {
     id: 'heard',
+    icon: 'MessageSquare',
+    tone: 'success',
     title: 'Right to be Heard',
     summary:
       'Assurance that consumer grievances and concerns will receive due consideration at appropriate forums.',
+    example:
+      'A written complaint about a defective product must be acknowledged and considered by the seller or forum.',
     tip: 'Put complaints in writing via email or the platform grievance portal so you have a dated trail.',
   },
   {
     id: 'redressal',
+    icon: 'Gavel',
+    tone: 'coral',
     title: 'Right to Seek Redressal',
     summary:
       'Fair settlement against unfair trade practices, restrictive trade practices, or defective goods/deficient services.',
+    example:
+      'You can seek repair, replacement, or refund through the seller, NCH, or the appropriate Consumer Commission.',
     tip: 'Preserve invoices, comparison records, unboxing photos, and chat logs to substantiate claims.',
   },
   {
     id: 'education',
+    icon: 'BookOpen',
+    tone: 'warning',
     title: 'Right to Consumer Education',
     summary:
       'Knowledge and skills needed to make informed, lawful purchasing decisions throughout life.',
+    example:
+      'Understanding MRP rules, warranty terms, and return policies helps you avoid misleading offers.',
     tip: 'Learn the difference between seller warranty, brand warranty, and statutory consumer protection.',
   },
 ];

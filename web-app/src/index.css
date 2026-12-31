@@ -1044,6 +1044,105 @@ textarea {
   gap: 16px;
 }
 
+.rights-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.right-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.right-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--right-accent);
+}
+
+.right-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--right-accent);
+}
+
+.right-card.tone-primary {
+  --right-accent: var(--primary);
+  --right-soft: var(--primary-soft);
+}
+.right-card.tone-gold {
+  --right-accent: var(--gold);
+  --right-soft: var(--gold-soft);
+}
+.right-card.tone-accent {
+  --right-accent: var(--accent);
+  --right-soft: var(--accent-soft);
+}
+.right-card.tone-success {
+  --right-accent: var(--success);
+  --right-soft: var(--success-soft);
+}
+.right-card.tone-coral {
+  --right-accent: var(--coral);
+  --right-soft: var(--danger-soft);
+}
+.right-card.tone-warning {
+  --right-accent: var(--warning);
+  --right-soft: var(--warning-soft);
+}
+
+.right-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.right-icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--right-soft);
+  color: var(--right-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--right-accent) 18%, transparent);
+}
+
+.right-number {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--right-accent);
+  opacity: 0.7;
+}
+
+.right-example {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--right-soft);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.right-tip {
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.right-tip strong,
+.right-example strong {
+  color: var(--right-accent);
+}
+
 .compare-layout {
   display: grid;
   grid-template-columns: 1.25fr 0.95fr;
@@ -2656,7 +2755,8 @@ textarea {
   .timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .three-col {
+  .three-col,
+  .rights-icon-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -2673,6 +2773,7 @@ textarea {
   }
   .two-col,
   .three-col,
+  .rights-icon-grid,
   .timeline {
     grid-template-columns: 1fr;
   }

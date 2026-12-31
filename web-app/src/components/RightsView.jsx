@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import {
   AlertTriangle,
+  BookOpen,
   ChevronDown,
   ChevronUp,
   ExternalLink,
   Gavel,
+  Info,
+  ListChecks,
+  MessageSquare,
   ShieldCheck,
 } from 'lucide-react';
 import {
@@ -16,6 +20,15 @@ import {
   STATUTORY_RIGHTS,
 } from '../data/consumerRights.js';
 import { CompareBuyLogo } from './CompareBuyLogo.jsx';
+
+const RIGHT_ICONS = {
+  ShieldCheck,
+  Info,
+  ListChecks,
+  MessageSquare,
+  Gavel,
+  BookOpen,
+};
 
 export default function RightsView({ checkedItems, onToggleCheck }) {
   const [openFlag, setOpenFlag] = useState(0);
@@ -46,29 +59,48 @@ export default function RightsView({ checkedItems, onToggleCheck }) {
       </div>
 
       <section>
-        <h2 className="section-heading">6 Statutory Consumer Rights (CPA, 2019)</h2>
-        <div className="three-col">
-          {STATUTORY_RIGHTS.map((right) => (
-            <div key={right.id} className="card stack-sm">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <ShieldCheck size={18} color="var(--primary)" />
-                <h3 className="card-title">{right.title}</h3>
-              </div>
-              <p className="card-muted">{right.summary}</p>
-              <div
-                style={{
-                  marginTop: 'auto',
-                  paddingTop: 10,
-                  borderTop: '1px solid var(--border)',
-                  fontSize: '0.8rem',
-                  color: 'var(--primary)',
-                  fontWeight: 500,
-                }}
+        <div style={{ marginBottom: 14 }}>
+          <span className="feature-eyebrow-tag" style={{ marginBottom: 6 }}>
+            <ShieldCheck size={12} />
+            <span>Consumer Protection Act, 2019</span>
+          </span>
+          <h2 className="section-heading" style={{ marginBottom: 4 }}>
+            6 Major Indian Consumer Rights
+          </h2>
+          <p className="card-muted" style={{ marginBottom: 0 }}>
+            Six statutory protections every Indian consumer should know before paying, with practical
+            examples and action tips.
+          </p>
+        </div>
+        <div className="rights-icon-grid">
+          {STATUTORY_RIGHTS.map((right, index) => {
+            const Icon = RIGHT_ICONS[right.icon] || ShieldCheck;
+            return (
+              <article
+                key={right.id}
+                className={`card right-card stack-sm tone-${right.tone || 'primary'}`}
               >
-                Action tip: {right.tip}
-              </div>
-            </div>
-          ))}
+                <div className="right-card-top">
+                  <div className="right-icon-badge">
+                    <Icon size={24} strokeWidth={2} />
+                  </div>
+                  <span className="right-number">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3 className="card-title">{right.title}</h3>
+                <p className="card-muted" style={{ flex: 1 }}>
+                  {right.summary}
+                </p>
+                <div className="right-example">
+                  <strong>In practice:</strong> {right.example}
+                </div>
+                <div className="right-tip">
+                  <strong>Action tip:</strong> {right.tip}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
