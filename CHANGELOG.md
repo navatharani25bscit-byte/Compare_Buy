@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b271fbc] - 2026-12-31 14:33:25 IST
+
+- **Progression**: `8820dea` --> `e017ab0` --> `b271fbc`
+- **Old Commit Hash**: `8820dea` (changelog commit: `e017ab0`)
+- **New Commit Hash**: `b271fbc`
+- **Timestamp (IST)**: `2026-12-31 14:33:25 IST`
+- **Commit Message**: `feat(legal): add interactive consumer rights quiz with scores and explanations`
+
+### Progression Summary
+Added `web-app/src/components/ConsumerRightsQuiz.jsx` and embedded it in `RightsView.jsx`: 8 multiple-choice questions on CPA 2019 rights, MRP/overcharging, unit price, NCH 1915, e-Jagriti, CCPA, and hidden fees, with instant answer feedback, explanations, progress bar, final score percentage, full review, and retry.
+Added `.quiz-option`, `.quiz-option-letter`, and `.quiz-review-item` styles in `web-app/src/index.css`.
+Verified via `npm.cmd run build` (`vite build`: 1692 modules, built in 6.29s).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [8820dea] - 2026-12-31 14:31:55 IST
 
 - **Progression**: `9d536ca` --> `1a6f700` --> `8820dea`
