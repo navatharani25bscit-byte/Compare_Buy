@@ -1289,6 +1289,29 @@ textarea {
   font-size: 0.88rem;
 }
 
+.saved-data-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.saved-data-row > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.88rem;
+}
+
+.saved-data-row > div:first-child .card-muted {
+  font-size: 0.78rem;
+}
+
 .compare-layout {
   display: grid;
   grid-template-columns: 1.25fr 0.95fr;

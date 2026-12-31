@@ -29,6 +29,9 @@ const DEFAULT_PROFILE = {
   email: '',
   city: 'India',
   defaultGst: 18,
+  defaultWarrantyMonths: 12,
+  defaultReturnDays: 10,
+  requireInvoice: true,
 };
 
 function readStorage(key, fallback) {
@@ -226,6 +229,33 @@ export default function App() {
     notify('All local CompareBuy data cleared.');
   };
 
+  const requestClearCategory = (key, label) => {
+    setConfirmState({
+      title: `Clear ${label}?`,
+      message: `This will permanently remove all locally saved ${label.toLowerCase()} from this device. Other saved data will remain untouched.`,
+      confirmLabel: `Clear ${label}`,
+      onConfirm: () => {
+        if (key === 'records') setRecords([]);
+        if (key === 'purchases') setPurchases([]);
+        if (key === 'wishlist') setWishlist([]);
+        if (key === 'checklist') setCheckedItems([]);
+        setConfirmState(null);
+        notify(`Cleared saved ${label.toLowerCase()}.`);
+      },
+    });
+  };
+
+  const handleRestoreBackup = (backup) => {
+    if (Array.isArray(backup.records)) setRecords(backup.records);
+    if (Array.isArray(backup.purchases)) setPurchases(backup.purchases);
+    if (Array.isArray(backup.wishlist)) setWishlist(backup.wishlist);
+    if (Array.isArray(backup.checkedItems)) setCheckedItems(backup.checkedItems);
+    if (backup.profile && typeof backup.profile === 'object') {
+      setProfile({ ...DEFAULT_PROFILE, ...backup.profile });
+    }
+    notify('CompareBuy backup restored from JSON.');
+  };
+
   return (
     <div className="app-shell">
       <Navbar
@@ -323,10 +353,16 @@ export default function App() {
         {activeTab === 'profile' && (
           <ProfileView
             profile={profile}
-            onSaveProfile={setProfile}
+            onSaveProfile={handleSaveProfile}
             records={records}
+            purchases={purchases}
             wishlist={wishlist}
+            checkedItems={checkedItems}
+            darkMode={darkMode}
+            onToggleTheme={toggleTheme}
             onClearAllData={handleClearAllData}
+            onClearCategory={requestClearCategory}
+            onRestoreBackup={handleRestoreBackup}
             onNotify={notify}
           />
         )}
