@@ -11,7 +11,11 @@ import {
   Trash2,
 } from 'lucide-react';
 import { CATEGORIES } from '../data/consumerRights.js';
-import { calculateOptionMetrics, formatINR } from '../utils/comparison.js';
+import {
+  calculateOptionMetrics,
+  calculatePriceDifferences,
+  formatINR,
+} from '../utils/comparison.js';
 
 const MIN_PRODUCTS = 2;
 const MAX_PRODUCTS = 4;
@@ -23,6 +27,7 @@ function createEmptyProduct(index) {
     brand: '',
     seller: '',
     price: '',
+    priceBasis: 'total',
     discountPercent: '0',
     gstPercent: '18',
     shippingCost: '0',
@@ -183,7 +188,9 @@ function ProductColumnCard({
         </div>
 
         <div className="field">
-          <label htmlFor={`${product.id}-price`}>Price / MRP (₹) *</label>
+          <label htmlFor={`${product.id}-price`}>
+            {product.priceBasis === 'unit' ? 'Unit Price (₹) *' : 'Total Pack Price (₹) *'}
+          </label>
           <input
             id={`${product.id}-price`}
             type="number"
@@ -194,6 +201,18 @@ function ProductColumnCard({
             onChange={(e) => update('price', e.target.value)}
             required
           />
+        </div>
+
+        <div className="field">
+          <label htmlFor={`${product.id}-basis`}>Price Basis</label>
+          <select
+            id={`${product.id}-basis`}
+            value={product.priceBasis || 'total'}
+            onChange={(e) => update('priceBasis', e.target.value)}
+          >
+            <option value="total">Pack / Total price</option>
+            <option value="unit">Per-unit price</option>
+          </select>
         </div>
 
         <div className="field">
@@ -293,19 +312,13 @@ export default function CompareView({ onSaveRecord, onNotify }) {
       seller: (p.seller || '').trim(),
     }));
 
-    const positiveTotals = metrics.filter((m) => m.totalCost > 0).map((m) => m.totalCost);
-    const positiveUnits = metrics
-      .filter((m) => m.effectiveUnitPrice > 0)
-      .map((m) => m.effectiveUnitPrice);
+    const diffs = calculatePriceDifferences(metrics);
+    const minTotal = diffs.minTotal;
+    const minUnit = diffs.minUnitPrice;
 
-    const minTotal = positiveTotals.length > 0 ? Math.min(...positiveTotals) : null;
-    const minUnit = positiveUnits.length > 0 ? Math.min(...positiveUnits) : null;
-
-    const scored = metrics.map((m) => {
+    const scored = metrics.map((m, i) => {
       let costScore = 0;
-      if (minUnit === null) {
-        costScore = 0;
-      } else if (m.effectiveUnitPrice <= 0) {
+      if (minUnit === null || m.effectiveUnitPrice <= 0) {
         costScore = 0;
       } else {
         costScore = (minUnit / m.effectiveUnitPrice) * 60;
@@ -315,19 +328,20 @@ export default function CompareView({ onSaveRecord, onNotify }) {
       const invoiceScore = m.hasInvoice ? 10 : 0;
       return {
         ...m,
-        score: costScore + warrantyScore + returnScore + invoiceScore,
+        ...diffs.perItem[i],
+        score: Math.round((costScore + warrantyScore + returnScore + invoiceScore) * 10) / 10,
       };
     });
 
-    const hasAnyPrice = positiveTotals.length >= 2;
+    const hasAnyPrice = metrics.filter((m) => m.totalCost > 0).length >= 2;
     const maxScore = scored.reduce((max, s) => Math.max(max, s.score), -1);
     const winner =
       hasAnyPrice && maxScore > 0
         ? scored.find((s) => Math.abs(s.score - maxScore) < 0.0001)
         : null;
 
-    const maxTotal = positiveTotals.length > 0 ? Math.max(...positiveTotals) : 0;
-    const maxSpread = minTotal !== null ? Math.max(0, maxTotal - minTotal) : 0;
+    const maxSpread = diffs.totalSpread;
+    const unitSpread = diffs.unitSpread;
 
     const risks = [];
     for (const m of scored) {
@@ -336,7 +350,7 @@ export default function CompareView({ onSaveRecord, onNotify }) {
       if (m.returnWindowDays === 0) risks.push(`${displayName}: 0-day return window.`);
     }
 
-    return { scored, winner, minTotal, minUnit, maxSpread, risks, hasAnyPrice };
+    return { scored, winner, minTotal, minUnit, maxSpread, unitSpread, risks, hasAnyPrice };
   }, [products]);
 
   const handleProductChange = (idx, nextProduct) => {
@@ -415,6 +429,7 @@ export default function CompareView({ onSaveRecord, onNotify }) {
       brand: p.brand.trim(),
       seller: p.seller.trim(),
       price: Number(p.price),
+      priceBasis: p.priceBasis === 'unit' ? 'unit' : 'total',
       discountPercent: Number(p.discountPercent) || 0,
       gstPercent: Number(p.gstPercent) || 0,
       shippingCost: Number(p.shippingCost) || 0,
@@ -650,10 +665,15 @@ export default function CompareView({ onSaveRecord, onNotify }) {
                   ))}
                 </tr>
                 <tr>
-                  <td>List Price / MRP</td>
+                  <td>Subtotal (before disc.)</td>
                   {evaluated.scored.map((item) => (
                     <td key={item.raw.id} className="num">
-                      {formatINR(item.price)}
+                      {formatINR(item.subtotal)}
+                      {item.priceBasis === 'unit' && (
+                        <div className="card-muted" style={{ fontSize: '0.72rem' }}>
+                          {item.quantity} × {formatINR(item.price)}
+                        </div>
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -662,6 +682,14 @@ export default function CompareView({ onSaveRecord, onNotify }) {
                   {evaluated.scored.map((item) => (
                     <td key={item.raw.id} className="num" style={{ color: 'var(--success)' }}>
                       −{formatINR(item.discountAmount)} ({item.discountPercent}%)
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td>Taxable Amount</td>
+                  {evaluated.scored.map((item) => (
+                    <td key={item.raw.id} className="num">
+                      {formatINR(item.taxableAmount)}
                     </td>
                   ))}
                 </tr>
@@ -685,43 +713,65 @@ export default function CompareView({ onSaveRecord, onNotify }) {
                   <td>
                     <strong>Final Total Cost</strong>
                   </td>
-                  {evaluated.scored.map((item) => {
-                    const isLowest =
-                      evaluated.minTotal !== null &&
-                      item.totalCost > 0 &&
-                      Math.abs(item.totalCost - evaluated.minTotal) < 0.01;
-                    return (
-                      <td
-                        key={item.raw.id}
-                        className={`num ${isLowest ? 'cell-best' : ''}`}
-                      >
-                        <strong>{formatINR(item.totalCost)}</strong>
-                        {isLowest && <div className="cell-tag">Lowest Total</div>}
-                      </td>
-                    );
-                  })}
+                  {evaluated.scored.map((item) => (
+                    <td
+                      key={item.raw.id}
+                      className={`num ${item.isLowestTotal ? 'cell-best' : ''}`}
+                    >
+                      <strong>{formatINR(item.totalCost)}</strong>
+                      {item.isLowestTotal && <div className="cell-tag">Lowest Total</div>}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td>Total Price Difference</td>
+                  {evaluated.scored.map((item) => (
+                    <td key={item.raw.id} className="num">
+                      {item.totalCost <= 0 ? (
+                        '—'
+                      ) : item.isLowestTotal ? (
+                        <span style={{ color: 'var(--success)', fontWeight: 700 }}>
+                          Base (Saves {formatINR(item.savingsVsHighestTotal)})
+                        </span>
+                      ) : (
+                        <span style={{ color: 'var(--danger)', fontWeight: 600 }}>
+                          +{formatINR(item.diffFromLowestTotal)} (+{item.percentAboveLowestTotal}%)
+                        </span>
+                      )}
+                    </td>
+                  ))}
                 </tr>
                 <tr>
                   <td>
-                    <strong>Price per Unit</strong>
+                    <strong>Effective Unit Price</strong>
                   </td>
-                  {evaluated.scored.map((item) => {
-                    const isLowest =
-                      evaluated.minUnit !== null &&
-                      item.effectiveUnitPrice > 0 &&
-                      Math.abs(item.effectiveUnitPrice - evaluated.minUnit) < 0.01;
-                    return (
-                      <td
-                        key={item.raw.id}
-                        className={`num ${isLowest ? 'cell-best' : ''}`}
-                      >
-                        <strong>
-                          {formatINR(item.effectiveUnitPrice)} / {item.unit}
-                        </strong>
-                        {isLowest && <div className="cell-tag">Lowest Unit</div>}
-                      </td>
-                    );
-                  })}
+                  {evaluated.scored.map((item) => (
+                    <td
+                      key={item.raw.id}
+                      className={`num ${item.isLowestUnit ? 'cell-best' : ''}`}
+                    >
+                      <strong>
+                        {formatINR(item.effectiveUnitPrice)} / {item.unit}
+                      </strong>
+                      {item.isLowestUnit && <div className="cell-tag">Lowest Unit</div>}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td>Unit Price Difference</td>
+                  {evaluated.scored.map((item) => (
+                    <td key={item.raw.id} className="num">
+                      {item.effectiveUnitPrice <= 0 ? (
+                        '—'
+                      ) : item.isLowestUnit ? (
+                        <span style={{ color: 'var(--success)', fontWeight: 700 }}>Best / {item.unit}</span>
+                      ) : (
+                        <span style={{ color: 'var(--danger)', fontWeight: 600 }}>
+                          +{formatINR(item.diffFromLowestUnit)} / {item.unit}
+                        </span>
+                      )}
+                    </td>
+                  ))}
                 </tr>
                 <tr>
                   <td>Warranty</td>

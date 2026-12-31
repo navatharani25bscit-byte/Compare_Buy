@@ -20,25 +20,138 @@ export function formatDate(isoString) {
   });
 }
 
+/**
+ * Round a numeric value accurately to 2 decimal places (INR paise),
+ * avoiding IEEE 754 drift (e.g. 1.005 -> 1.01, 0.1 + 0.2 -> 0.3).
+ */
+export function roundCurrency(value) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return 0;
+  const sign = num < 0 ? -1 : 1;
+  const absScaled = Math.abs(num) * 100;
+  return (sign * Math.round(absScaled + 1e-9)) / 100;
+}
+
+/**
+ * Compute exact purchase totals from unit price, quantity, discount %, tax/GST %, and shipping.
+ */
+export function calculatePurchaseBreakdown({
+  quantity = 1,
+  price = 0,
+  discountPercent = 0,
+  taxPercent = 0,
+  shippingCost = 0,
+} = {}) {
+  const qty = Number(quantity) > 0 ? Number(quantity) : 0;
+  const unitPrice = Number(price) > 0 ? roundCurrency(price) : 0;
+  const discountPct = Math.min(100, Math.max(0, Number(discountPercent) || 0));
+  const taxPct = Math.min(100, Math.max(0, Number(taxPercent) || 0));
+  const shipping = Math.max(0, roundCurrency(shippingCost));
+
+  const subtotal = roundCurrency(qty * unitPrice);
+  const discountAmount = roundCurrency(subtotal * (discountPct / 100));
+  const taxableAmount = roundCurrency(Math.max(0, subtotal - discountAmount));
+  const taxAmount = roundCurrency(taxableAmount * (taxPct / 100));
+  const finalAmount = roundCurrency(taxableAmount + taxAmount + shipping);
+  const effectiveUnitCost = qty > 0 ? roundCurrency(finalAmount / qty) : 0;
+
+  return {
+    qty,
+    unitPrice,
+    discountPct,
+    taxPct,
+    shippingCost: shipping,
+    subtotal,
+    discountAmount,
+    taxableAmount,
+    taxAmount,
+    finalAmount,
+    effectiveUnitCost,
+  };
+}
+
+/**
+ * Calculate accurate spreads and per-item differences from lowest total & unit price.
+ */
+export function calculatePriceDifferences(items = []) {
+  const validTotals = items
+    .map((item) => roundCurrency(item.totalCost))
+    .filter((cost) => cost > 0);
+  const validUnits = items
+    .map((item) => roundCurrency(item.effectiveUnitPrice))
+    .filter((cost) => cost > 0);
+
+  const minTotal = validTotals.length > 0 ? Math.min(...validTotals) : null;
+  const maxTotal = validTotals.length > 0 ? Math.max(...validTotals) : null;
+  const totalSpread = minTotal !== null && maxTotal !== null ? roundCurrency(maxTotal - minTotal) : 0;
+
+  const minUnitPrice = validUnits.length > 0 ? Math.min(...validUnits) : null;
+  const maxUnitPrice = validUnits.length > 0 ? Math.max(...validUnits) : null;
+  const unitSpread =
+    minUnitPrice !== null && maxUnitPrice !== null
+      ? roundCurrency(maxUnitPrice - minUnitPrice)
+      : 0;
+
+  const perItem = items.map((item) => {
+    const total = roundCurrency(item.totalCost);
+    const unit = roundCurrency(item.effectiveUnitPrice);
+    const diffFromLowestTotal =
+      minTotal !== null && total > 0 ? roundCurrency(Math.max(0, total - minTotal)) : 0;
+    const diffFromLowestUnit =
+      minUnitPrice !== null && unit > 0 ? roundCurrency(Math.max(0, unit - minUnitPrice)) : 0;
+    const percentAboveLowestTotal =
+      minTotal !== null && minTotal > 0 && total > 0
+        ? roundCurrency(((total - minTotal) / minTotal) * 100)
+        : 0;
+    const savingsVsHighestTotal =
+      maxTotal !== null && total > 0 ? roundCurrency(Math.max(0, maxTotal - total)) : 0;
+
+    return {
+      diffFromLowestTotal,
+      diffFromLowestUnit,
+      percentAboveLowestTotal,
+      savingsVsHighestTotal,
+      isLowestTotal: minTotal !== null && total > 0 && Math.abs(total - minTotal) < 0.005,
+      isLowestUnit: minUnitPrice !== null && unit > 0 && Math.abs(unit - minUnitPrice) < 0.005,
+    };
+  });
+
+  return {
+    minTotal,
+    maxTotal,
+    totalSpread,
+    minUnitPrice,
+    maxUnitPrice,
+    unitSpread,
+    perItem,
+  };
+}
+
 export function calculateOptionMetrics(option) {
-  const price = Math.max(0, Number(option.price) || 0);
+  const price = Math.max(0, roundCurrency(option.price));
   const discountPercent = Math.min(100, Math.max(0, Number(option.discountPercent) || 0));
   const gstPercent = Math.min(100, Math.max(0, Number(option.gstPercent) || 0));
-  const shippingCost = Math.max(0, Number(option.shippingCost) || 0);
+  const shippingCost = Math.max(0, roundCurrency(option.shippingCost));
   const quantity = Math.max(0.0001, Number(option.quantity) || 1);
   const warrantyMonths = Math.max(0, Math.floor(Number(option.warrantyMonths) || 0));
   const returnWindowDays = Math.max(0, Math.floor(Number(option.returnWindowDays) || 0));
   const hasInvoice = Boolean(option.hasInvoice);
+  const priceBasis = option.priceBasis === 'unit' ? 'unit' : 'total';
 
-  const discountAmount = price * (discountPercent / 100);
-  const discountedPrice = Math.max(0, price - discountAmount);
-  const gstAmount = discountedPrice * (gstPercent / 100);
-  const totalCost = discountedPrice + gstAmount + shippingCost;
-  const effectiveUnitPrice = totalCost / quantity;
+  const subtotal = priceBasis === 'unit' ? roundCurrency(price * quantity) : price;
+  const discountAmount = roundCurrency(subtotal * (discountPercent / 100));
+  const discountedPrice = roundCurrency(Math.max(0, subtotal - discountAmount));
+  const gstAmount = roundCurrency(discountedPrice * (gstPercent / 100));
+  const totalCost = roundCurrency(discountedPrice + gstAmount + shippingCost);
+  const effectiveUnitPrice = roundCurrency(totalCost / quantity);
+  const listUnitPrice = roundCurrency(subtotal / quantity);
 
   return {
     ...option,
     price,
+    priceBasis,
+    subtotal,
+    listUnitPrice,
     discountPercent,
     gstPercent,
     shippingCost,
@@ -49,7 +162,9 @@ export function calculateOptionMetrics(option) {
     hasInvoice,
     discountAmount,
     discountedPrice,
+    taxableAmount: discountedPrice,
     gstAmount,
+    taxAmount: gstAmount,
     totalCost,
     effectiveUnitPrice,
   };
@@ -87,8 +202,12 @@ export function analyzeComparison(record) {
   const scoreA = scoreOption(a, b);
   const scoreB = scoreOption(b, a);
 
-  const priceDifference = Math.abs(a.totalCost - b.totalCost);
-  const unitPriceDifference = Math.abs(a.effectiveUnitPrice - b.effectiveUnitPrice);
+  const priceDifference = roundCurrency(Math.abs(a.totalCost - b.totalCost));
+  const unitPriceDifference = roundCurrency(Math.abs(a.effectiveUnitPrice - b.effectiveUnitPrice));
+  const percentDifference =
+    Math.min(a.totalCost, b.totalCost) > 0
+      ? roundCurrency((priceDifference / Math.min(a.totalCost, b.totalCost)) * 100)
+      : 0;
   const diff = scoreA.total - scoreB.total;
 
   let recommendedSide = 'Tie';
@@ -139,6 +258,7 @@ export function analyzeComparison(record) {
     scoreB,
     priceDifference,
     unitPriceDifference,
+    percentDifference,
     recommendedSide,
     recommendedOption: recommendedSide === 'A' ? a : recommendedSide === 'B' ? b : null,
     summaryReason,

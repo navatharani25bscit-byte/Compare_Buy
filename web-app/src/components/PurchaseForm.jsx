@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AlertCircle, Calculator, Plus, RotateCcw, Save } from 'lucide-react';
 import { CATEGORIES } from '../data/consumerRights.js';
-import { formatINR } from '../utils/comparison.js';
+import { calculatePurchaseBreakdown, formatINR } from '../utils/comparison.js';
 
 function getTodayIsoDate() {
   const now = new Date();
@@ -22,33 +22,6 @@ function createInitialValues() {
     taxPercent: '18',
     hasInvoice: true,
     notes: '',
-  };
-}
-
-function calculatePurchaseBreakdown(values) {
-  const qty = Number(values.quantity) > 0 ? Number(values.quantity) : 0;
-  const unitPrice = Number(values.price) > 0 ? Number(values.price) : 0;
-  const discountPct = Math.min(100, Math.max(0, Number(values.discountPercent) || 0));
-  const taxPct = Math.min(100, Math.max(0, Number(values.taxPercent) || 0));
-
-  const subtotal = qty * unitPrice;
-  const discountAmount = subtotal * (discountPct / 100);
-  const taxableAmount = Math.max(0, subtotal - discountAmount);
-  const taxAmount = taxableAmount * (taxPct / 100);
-  const finalAmount = taxableAmount + taxAmount;
-  const effectiveUnitCost = qty > 0 ? finalAmount / qty : 0;
-
-  return {
-    qty,
-    unitPrice,
-    discountPct,
-    taxPct,
-    subtotal,
-    discountAmount,
-    taxableAmount,
-    taxAmount,
-    finalAmount,
-    effectiveUnitCost,
   };
 }
 
@@ -147,7 +120,12 @@ export default function PurchaseForm({
   const errors = validatePurchase(values);
   const showError = (field) => (submitted || touched[field]) && errors[field];
 
-  const breakdown = calculatePurchaseBreakdown(values);
+  const breakdown = calculatePurchaseBreakdown({
+    quantity: values.quantity,
+    price: values.price,
+    discountPercent: values.discountPercent,
+    taxPercent: values.taxPercent,
+  });
 
   const handleChange = (field, nextValue) => {
     setValues((prev) => ({ ...prev, [field]: nextValue }));
