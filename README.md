@@ -1,7 +1,7 @@
 # CompareBuy
 
-> **Domain:** CompareBuy (Consumer Purchase Comparison Records & Awareness)  
-> **Platform:** Android & Web (Flutter)  
+> **Domain:** CompareBuy (Consumer Purchase Comparison Records & Legal Awareness)  
+> **Platforms:** Web (React + Vite) & Android/Web (Flutter)  
 > **Package ID:** `com.example.compare_buy`  
 > **Status:** Functional Prototype
 
@@ -31,10 +31,10 @@ The interface uses Material 3 with light and dark mode support for clean readabi
 
 | Category | Technology / Tool |
 |---|---|
-| **Framework & Language** | Flutter, Dart (`^3.14.3`) |
-| **UI & Design** | Material 3 (`material_ui: ^1.14.0`), light & dark themes |
-| **Local Storage** | `shared_preferences: ^2.5.3` (offline JSON persistence) |
-| **Testing** | `flutter_test`, `flutter analyze` |
+| **Web Frontend** | React 19, Vite 7, `lucide-react`, responsive CSS design system |
+| **Mobile Framework** | Flutter, Dart (`^3.14.3`), Material 3 (`material_ui: ^1.14.0`) |
+| **Local Storage** | `localStorage` (web) & `shared_preferences: ^2.5.3` (Flutter) |
+| **Testing & Build** | `vite build` (web), `flutter_test` & `flutter analyze` (Flutter) |
 | **Version Control** | Git, GitHub (two-commit changelog progression workflow) |
 
 ---
@@ -54,6 +54,11 @@ The interface uses Material 3 with light and dark mode support for clean readabi
 
 ```text
 .
+├── web-app/            # CompareBuy — Legal Awareness (React + Vite)
+│   ├── src/components/ # Dashboard, Compare Studio, Records Manager, Indian Rights Hub
+│   ├── src/data/       # CPA 2019 rights, redressal steps, jurisdiction, portals
+│   ├── src/utils/      # INR landed-cost math, scoring, CSV/JSON export
+│   └── README.md
 ├── Source-Code/
 │   ├── lib/
 │   │   ├── main.dart
@@ -87,7 +92,14 @@ The interface uses Material 3 with light and dark mode support for clean readabi
 - Android Studio / Android SDK & JDK (for Android builds)
 - Git
 
-### Run Locally
+### Run React + Vite Web App
+```bash
+cd web-app
+npm install
+npm run dev
+```
+
+### Run Flutter App Locally
 ```bash
 cd Source-Code
 flutter pub get
@@ -108,6 +120,8 @@ flutter build apk --release
 
 | Check | Command | Status |
 |---|---|---|
+| Web Production Build | `npm run build` (in `web-app/`) | PASS (`vite build` — 1677 modules, 5.22s) |
+| Comparison Math Check | `node --input-type=module ...` | PASS (verified INR landed-cost, scoring & risk flags) |
 | Static Analysis | `flutter analyze` | Pending local run (`flutter` not installed on authoring environment) |
 | Unit & Widget Tests | `flutter test` | Pending local run (`flutter` not installed on authoring environment) |
 | Release APK | `flutter build apk --release` | Pending local run |

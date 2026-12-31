@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [356e2e7] - 2026-12-31 11:41:01 IST
+
+- **Progression**: `a1f3881` --> `6162b3d` --> `356e2e7`
+- **Old Commit Hash**: `a1f3881`
+- **New Commit Hash**: `356e2e7`
+- **Timestamp (IST)**: `2026-12-31 11:41:01 IST`
+- **Commit Message**: `feat(web): add CompareBuy Legal Awareness React + Vite app`
+
+### Progression Summary
+Added the complete React 19 + Vite 7 application **CompareBuy — Legal Awareness** inside `web-app/` with a responsive light/dark CSS design system and `lucide-react` icons.
+Implemented Dashboard, Price Comparison Studio (INR landed cost, GST, discount, shipping, effective unit cost, 100-point value score, legal risk flags, Swap A/B, sample data), and Purchase Records Manager (search, filter, detail modal, clipboard summary, CSV/JSON export, `localStorage` persistence).
+Built the Indian Consumer Rights hub covering the 6 CPA 2019 statutory rights, 4-step dispute resolution timeline, 2021 revised pecuniary jurisdiction limits, red-flags accordion, official government portals (`1915`, `consumerhelpline.gov.in`, `e-jagriti.gov.in`), and persisted pre-purchase checklist.
+Verified production bundle via `npm.cmd run build` (`vite build`: 1677 modules, built in 5.22s) and verified landed-cost/scoring math via Node.
+
+### Keylogger Report
+A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
+Its contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [a1f3881] - 2026-12-31 11:36:07 IST
 
 - **Progression**: `45e7224` --> `a1f3881`
