@@ -190,3 +190,78 @@ export const PRE_PURCHASE_CHECKLIST = [
   'Checked MRP and statutory certifications (BIS/ISI, FSSAI, BEE where applicable)',
   'Saved a dated screenshot of the offer listing and saved record in CompareBuy',
 ];
+
+export const CPA_OVERVIEW = [
+  {
+    icon: 'ScrollText',
+    tone: 'primary',
+    title: 'Modern Consumer Law',
+    text: 'The Consumer Protection Act, 2019 replaced the 1986 Act and came into force on 20 July 2020 to cover modern retail, digital marketplaces, and services.',
+  },
+  {
+    icon: 'ShieldCheck',
+    tone: 'gold',
+    title: 'Who Is Protected',
+    text: 'Covers buyers of goods and services for personal, household, or domestic use, whether purchased online or offline, for consideration paid or promised.',
+  },
+  {
+    icon: 'Scale',
+    tone: 'accent',
+    title: 'Stronger Remedies',
+    text: 'Provides repair, replacement, refund, compensation for loss or injury, product liability claims, recall directions, and penal action against unfair practices.',
+  },
+  {
+    icon: 'Landmark',
+    tone: 'success',
+    title: 'Regulatory & Digital Framework',
+    text: 'Establishes the Central Consumer Protection Authority, Consumer Protection Councils, mandatory e-commerce grievance redressal, and online filing via e-Jagriti.',
+  },
+];
+
+export const CONSUMER_RESPONSIBILITIES = [
+  'Verify the seller, GST invoice, MRP, manufacturing/expiry dates, and BIS/ISI/FSSAI marks before paying.',
+  'Read the full terms of sale, warranty coverage, return window, cancellation, and refund policy first.',
+  'Compare true landed cost and effective unit price rather than trusting headline discount percentages.',
+  'Keep dated proof: invoices, payment receipts, offer screenshots, delivery labels, and unboxing photos.',
+  'Use traceable payment methods and avoid personal UPI links or off-platform payment requests.',
+  'Raise complaints promptly, calmly, and truthfully through the seller and official redressal channels.',
+];
+
+export const PROTECTION_MECHANISMS = [
+  {
+    icon: 'PhoneCall',
+    tone: 'primary',
+    title: 'National Consumer Helpline (1915)',
+    text: 'Pre-litigation grievance registration and mediation via 1915, WhatsApp +91 8800001915, or consumerhelpline.gov.in.',
+  },
+  {
+    icon: 'Gavel',
+    tone: 'gold',
+    title: 'Consumer Commissions & e-Jagriti',
+    text: 'District, State, and National Commissions adjudicate complaints and award remedies; file and track cases online at e-jagriti.gov.in.',
+  },
+  {
+    icon: 'Handshake',
+    tone: 'success',
+    title: 'Mediation & Conciliation',
+    text: 'A faster, low-cost, non-adversarial path where a neutral mediator helps both sides reach a voluntary settlement.',
+  },
+  {
+    icon: 'Landmark',
+    tone: 'accent',
+    title: 'Central Consumer Protection Authority',
+    text: 'Regulates misleading advertisements, unfair trade practices, and consumer safety, with powers to investigate, impose penalties, and order recalls.',
+  },
+  {
+    icon: 'Globe',
+    tone: 'coral',
+    title: 'E-Commerce Grievance Officer',
+    text: 'Marketplaces and e-commerce entities must publish a Grievance Officer and address written consumer complaints within the prescribed timeline.',
+  },
+  {
+    icon: 'ShieldAlert',
+    tone: 'warning',
+    title: 'Product Liability & Collective Action',
+    text: 'Consumers may claim compensation for defective or hazardous products, and multiple affected buyers can file a collective complaint.',
+  },
+];

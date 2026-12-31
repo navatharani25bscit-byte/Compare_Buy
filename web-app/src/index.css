@@ -1143,6 +1143,28 @@ textarea {
   color: var(--right-accent);
 }
 
+.responsibility-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.responsibility-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 8px;
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+
 .compare-layout {
   display: grid;
   grid-template-columns: 1.25fr 0.95fr;

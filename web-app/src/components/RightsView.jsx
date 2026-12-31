@@ -6,15 +6,25 @@ import {
   ChevronUp,
   ExternalLink,
   Gavel,
+  Globe,
+  Handshake,
   Info,
+  Landmark,
   ListChecks,
   MessageSquare,
+  PhoneCall,
+  Scale,
+  ScrollText,
+  ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
 import {
+  CPA_OVERVIEW,
+  CONSUMER_RESPONSIBILITIES,
   JURISDICTION_TIERS,
   OFFICIAL_PORTALS,
   PRE_PURCHASE_CHECKLIST,
+  PROTECTION_MECHANISMS,
   RED_FLAGS,
   REDRESSAL_STEPS,
   STATUTORY_RIGHTS,
@@ -28,6 +38,13 @@ const RIGHT_ICONS = {
   MessageSquare,
   Gavel,
   BookOpen,
+  ScrollText,
+  Landmark,
+  Scale,
+  PhoneCall,
+  Handshake,
+  Globe,
+  ShieldAlert,
 };
 
 export default function RightsView({ checkedItems, onToggleCheck }) {
@@ -98,6 +115,103 @@ export default function RightsView({ checkedItems, onToggleCheck }) {
                 <div className="right-tip">
                   <strong>Action tip:</strong> {right.tip}
                 </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section>
+        <div style={{ marginBottom: 14 }}>
+          <span className="feature-eyebrow-tag" style={{ marginBottom: 6 }}>
+            <ScrollText size={12} />
+            <span>The Statute Explained</span>
+          </span>
+          <h2 className="section-heading" style={{ marginBottom: 4 }}>
+            Understanding the Consumer Protection Act, 2019
+          </h2>
+          <p className="card-muted" style={{ marginBottom: 0 }}>
+            How the law protects buyers of goods and services and what remedies it makes available.
+          </p>
+        </div>
+        <div className="rights-icon-grid">
+          {CPA_OVERVIEW.map((item, index) => {
+            const Icon = RIGHT_ICONS[item.icon] || ShieldCheck;
+            return (
+              <article
+                key={item.title}
+                className={`card right-card stack-sm tone-${item.tone || 'primary'}`}
+              >
+                <div className="right-card-top">
+                  <div className="right-icon-badge">
+                    <Icon size={22} />
+                  </div>
+                  <span className="right-number">{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <h3 className="card-title">{item.title}</h3>
+                <p className="card-muted" style={{ flex: 1 }}>
+                  {item.text}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="card stack-md">
+        <div>
+          <span className="feature-eyebrow-tag" style={{ marginBottom: 6 }}>
+            <BookOpen size={12} />
+            <span>Buyer Checklist</span>
+          </span>
+          <h2 className="section-heading" style={{ marginBottom: 4 }}>
+            Consumer Responsibilities
+          </h2>
+          <p className="card-muted" style={{ marginBottom: 0 }}>
+            Rights work best when paired with careful, documented, and lawful buying habits.
+          </p>
+        </div>
+        <div className="two-col">
+          {CONSUMER_RESPONSIBILITIES.map((item, index) => (
+            <div key={item} className="responsibility-item">
+              <span className="responsibility-num">{String(index + 1).padStart(2, '0')}</span>
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div style={{ marginBottom: 14 }}>
+          <span className="feature-eyebrow-tag" style={{ marginBottom: 6 }}>
+            <Landmark size={12} />
+            <span>Institutional Support</span>
+          </span>
+          <h2 className="section-heading" style={{ marginBottom: 4 }}>
+            Important Consumer Protection Mechanisms
+          </h2>
+          <p className="card-muted" style={{ marginBottom: 0 }}>
+            Official bodies and channels available to prevent, resolve, and escalate consumer
+            disputes.
+          </p>
+        </div>
+        <div className="rights-icon-grid">
+          {PROTECTION_MECHANISMS.map((item) => {
+            const Icon = RIGHT_ICONS[item.icon] || ShieldCheck;
+            return (
+              <article
+                key={item.title}
+                className={`card right-card stack-sm tone-${item.tone || 'primary'}`}
+              >
+                <div className="right-card-top">
+                  <div className="right-icon-badge">
+                    <Icon size={22} />
+                  </div>
+                </div>
+                <h3 className="card-title">{item.title}</h3>
+                <p className="card-muted" style={{ flex: 1 }}>
+                  {item.text}
+                </p>
               </article>
             );
           })}
