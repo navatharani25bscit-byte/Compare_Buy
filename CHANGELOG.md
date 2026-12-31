@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [74878b5] - 2026-12-31 14:19:42 IST
+
+- **Progression**: `7f713ac` --> `74d8f03` --> `74878b5`
+- **Old Commit Hash**: `7f713ac` (changelog commit: `74d8f03`)
+- **New Commit Hash**: `74878b5`
+- **Timestamp (IST)**: `2026-12-31 14:19:42 IST`
+- **Commit Message**: `feat(legal): build legal awareness page with six consumer rights icon cards`
+
+### Progression Summary
+Upgraded the Legal Awareness page in `web-app/src/components/RightsView.jsx` to present the **6 Major Indian Consumer Rights (CPA 2019)** as distinct icon cards with numbered badges, practical "In practice" examples, and action tips, while keeping the existing disclaimer, redressal timeline, jurisdiction table, red flags, checklist, and official portals intact.
+Added icon, tone, and example metadata to `STATUTORY_RIGHTS` in `web-app/src/data/consumerRights.js` and responsive `.rights-icon-grid` / `.right-card` accent styles in `web-app/src/index.css`.
+Verified via `npm.cmd run build` (`vite build`: 1690 modules, built in 6.16s) and `node src/utils/comparison.test.mjs` (`ALL PRICING MATH TESTS PASSED (6 suites)`).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [7f713ac] - 2026-12-31 14:10:46 IST
 
 - **Progression**: `c37eb47` --> `298381e` --> `7f713ac`
