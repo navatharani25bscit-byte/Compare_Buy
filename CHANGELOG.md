@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9753acb] - 2026-12-31 11:46:06 IST
+
+- **Progression**: `8d3f1c9` --> `ceae8fb` --> `9753acb`
+- **Old Commit Hash**: `8d3f1c9`
+- **New Commit Hash**: `9753acb`
+- **Timestamp (IST)**: `2026-12-31 11:46:06 IST`
+- **Commit Message**: `feat(brand): add original CompareBuy SVG logo across app and favicon`
+
+### Progression Summary
+Created an original CompareBuy SVG brand logo (`web-app/public/comparebuy-logo.svg` and `web-app/src/components/CompareBuyLogo.jsx`) combining a shopping bag silhouette with opposing price-comparison arrows in midnight-teal, ivory, and champagne gold.
+Applied the logo across the app: `Navbar`, `Footer`, `DashboardView` (hero welcome pill and empty state), `CompareView` (live results badge), `RecordsView` (detail modal header), `RightsView` (`CPA 2019` badge), and `index.html` favicon / apple-touch-icon.
+Removed unused Lucide imports (`Sparkles`, `Scale`) and verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1680 modules, `dist/comparebuy-logo.svg` verified).
+
+### Keylogger Report
+A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
+Its contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [8d3f1c9] - 2026-12-31 11:43:28 IST
 
 - **Progression**: `356e2e7` --> `1c441de` --> `8d3f1c9`

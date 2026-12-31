@@ -13,6 +13,7 @@ Responsive web application for **product price comparison**, **purchase record k
   - Pecuniary jurisdiction table under the 2021 revised rules (District up to ₹50L, State ₹50L–₹2Cr, National above ₹2Cr)
   - Common red flags accordion & official government portal links (`consumerhelpline.gov.in`, `e-jagriti.gov.in`, `consumeraffairs.gov.in`)
   - Interactive pre-purchase evidence checklist saved locally
+- **Original Brand Logo:** Custom SVG shopping bag + price-comparison symbol (`public/comparebuy-logo.svg` and `src/components/CompareBuyLogo.jsx`) used across the navbar, footer, hero, comparison studio, records modal, rights badge, and browser favicon.
 - **Light & Dark Mode:** Responsive layout for desktop, tablet, and mobile devices.
 
 ## Run Locally
