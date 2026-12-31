@@ -1,16 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import DashboardView from './components/DashboardView.jsx';
+import OverviewDashboardView from './components/OverviewDashboardView.jsx';
 import CompareView from './components/CompareView.jsx';
 import RecordsView, { RecordDetailModal } from './components/RecordsView.jsx';
+import WishlistView from './components/WishlistView.jsx';
+import AnalyticsView from './components/AnalyticsView.jsx';
 import RightsView from './components/RightsView.jsx';
+import ProfileView from './components/ProfileView.jsx';
 import Footer from './components/Footer.jsx';
 import { createSampleRecords } from './utils/comparison.js';
 
 const STORAGE_KEYS = {
   records: 'comparebuy_web_records_v1',
+  wishlist: 'comparebuy_web_wishlist_v1',
+  profile: 'comparebuy_web_profile_v1',
   theme: 'comparebuy_web_theme_v1',
   checklist: 'comparebuy_web_checklist_v1',
+};
+
+const DEFAULT_PROFILE = {
+  name: 'Smart Consumer',
+  email: '',
+  city: 'India',
+  defaultGst: 18,
 };
 
 function readStorage(key, fallback) {
@@ -23,8 +36,12 @@ function readStorage(key, fallback) {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useState('home');
   const [records, setRecords] = useState(() => readStorage(STORAGE_KEYS.records, []));
+  const [wishlist, setWishlist] = useState(() => readStorage(STORAGE_KEYS.wishlist, []));
+  const [profile, setProfile] = useState(() =>
+    readStorage(STORAGE_KEYS.profile, DEFAULT_PROFILE),
+  );
   const [darkMode, setDarkMode] = useState(() => readStorage(STORAGE_KEYS.theme, false));
   const [checkedItems, setCheckedItems] = useState(() => readStorage(STORAGE_KEYS.checklist, []));
   const [selectedRecord, setSelectedRecord] = useState(null);
@@ -47,6 +64,22 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [records]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(wishlist));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [wishlist]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [profile]);
 
   useEffect(() => {
     try {
@@ -75,6 +108,16 @@ export default function App() {
     notify('Purchase record deleted.');
   };
 
+  const handleAddWishlist = (item) => {
+    setWishlist((prev) => [item, ...prev]);
+    notify(`Added "${item.name}" to Wishlist.`);
+  };
+
+  const handleDeleteWishlist = (id) => {
+    setWishlist((prev) => prev.filter((item) => item.id !== id));
+    notify('Removed item from Wishlist.');
+  };
+
   const handleLoadSamples = () => {
     const samples = createSampleRecords();
     setRecords((prev) => {
@@ -91,6 +134,14 @@ export default function App() {
     );
   };
 
+  const handleClearAllData = () => {
+    setRecords([]);
+    setWishlist([]);
+    setCheckedItems([]);
+    setProfile(DEFAULT_PROFILE);
+    notify('All local CompareBuy data cleared.');
+  };
+
   return (
     <div className="app-shell">
       <Navbar
@@ -98,10 +149,13 @@ export default function App() {
         onChangeTab={setActiveTab}
         darkMode={darkMode}
         onToggleTheme={() => setDarkMode((prev) => !prev)}
+        records={records}
+        wishlist={wishlist}
+        onInspectRecord={setSelectedRecord}
       />
 
       <main className="main-content">
-        {activeTab === 'dashboard' && (
+        {activeTab === 'home' && (
           <DashboardView
             records={records}
             onNavigate={setActiveTab}
@@ -109,10 +163,17 @@ export default function App() {
             onInspectRecord={setSelectedRecord}
           />
         )}
-        {activeTab === 'compare' && (
-          <CompareView onSaveRecord={handleSaveRecord} onNotify={notify} />
+        {activeTab === 'dashboard' && (
+          <OverviewDashboardView
+            profile={profile}
+            records={records}
+            wishlist={wishlist}
+            onNavigate={setActiveTab}
+            onInspectRecord={setSelectedRecord}
+            onLoadSamples={handleLoadSamples}
+          />
         )}
-        {activeTab === 'records' && (
+        {activeTab === 'purchases' && (
           <RecordsView
             records={records}
             onDeleteRecord={handleDeleteRecord}
@@ -122,8 +183,37 @@ export default function App() {
             onNotify={notify}
           />
         )}
+        {activeTab === 'compare' && (
+          <CompareView onSaveRecord={handleSaveRecord} onNotify={notify} />
+        )}
+        {activeTab === 'wishlist' && (
+          <WishlistView
+            items={wishlist}
+            onAddItem={handleAddWishlist}
+            onDeleteItem={handleDeleteWishlist}
+            onStartCompare={() => setActiveTab('compare')}
+          />
+        )}
+        {activeTab === 'analytics' && (
+          <AnalyticsView
+            records={records}
+            wishlist={wishlist}
+            onLoadSamples={handleLoadSamples}
+            onNavigate={setActiveTab}
+          />
+        )}
         {activeTab === 'rights' && (
           <RightsView checkedItems={checkedItems} onToggleCheck={handleToggleChecklist} />
+        )}
+        {activeTab === 'profile' && (
+          <ProfileView
+            profile={profile}
+            onSaveProfile={setProfile}
+            records={records}
+            wishlist={wishlist}
+            onClearAllData={handleClearAllData}
+            onNotify={notify}
+          />
         )}
       </main>
 

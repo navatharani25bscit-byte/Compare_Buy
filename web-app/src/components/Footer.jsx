@@ -21,17 +21,17 @@ export default function Footer({ onNavigate }) {
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('records')}
+            onClick={() => onNavigate('purchases')}
             style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontWeight: 600 }}
           >
-            Records
+            Purchase
           </button>
           <button
             type="button"
             onClick={() => onNavigate('rights')}
             style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontWeight: 600 }}
           >
-            Indian Rights
+            Legal Awareness
           </button>
         </div>
       </div>

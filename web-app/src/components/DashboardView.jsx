@@ -82,7 +82,7 @@ export default function DashboardView({
             <button
               type="button"
               className="btn btn-light"
-              onClick={() => onNavigate('records')}
+              onClick={() => onNavigate('purchases')}
             >
               <FolderOpen size={17} />
               <span>View Saved Records</span>
@@ -216,7 +216,7 @@ export default function DashboardView({
               type="button"
               className="btn btn-secondary btn-sm"
               style={{ alignSelf: 'flex-start' }}
-              onClick={() => onNavigate('records')}
+              onClick={() => onNavigate('purchases')}
             >
               <span>Manage Records</span>
               <ArrowRight size={14} />
@@ -340,7 +340,7 @@ export default function DashboardView({
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
-                onClick={() => onNavigate('records')}
+                onClick={() => onNavigate('purchases')}
               >
                 <span>View All</span>
                 <ChevronRight size={15} />
