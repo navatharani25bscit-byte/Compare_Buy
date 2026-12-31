@@ -4,7 +4,7 @@ Responsive web application for **product price comparison**, **purchase record k
 
 ## Features
 
-- **Dashboard:** Executive summary of saved records, identified price gap (INR), GST invoice tracking, average value score, and National Consumer Helpline (`1915`) quick panel.
+- **Premium Homepage & Dashboard:** Editorial hero section in midnight-teal and champagne-gold with welcome message, clear action buttons (`Compare Prices Now`, `View Saved Records`, `Indian Rights Guide`), bespoke shopping illustration (`src/assets/hero-shopping.jpg`), 3-step illustrated journey cards (`ShoppingIllustrations.jsx`), live KPI snapshot, mission bento card, National Consumer Helpline (`1915`) quick panel, and recent purchase records.
 - **Price Comparison Studio:** Side-by-side Option A vs Option B comparison including MRP/list price, discount %, GST %, shipping/handling fees, quantity/unit price, warranty months, return window days, and GST invoice availability—with instant landed-cost calculation, transparent 100-point value scoring, legal risk flags, Swap A/B, and sample data.
 - **Purchase Records Manager:** Searchable, filterable offline record store (`localStorage`) with full breakdown modal, copyable plain-text summary, **CSV export**, and **JSON backup export**.
 - **Indian Consumer Rights Hub:**

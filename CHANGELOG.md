@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8d3f1c9] - 2026-12-31 11:43:28 IST
+
+- **Progression**: `356e2e7` --> `1c441de` --> `8d3f1c9`
+- **Old Commit Hash**: `356e2e7`
+- **New Commit Hash**: `8d3f1c9`
+- **Timestamp (IST)**: `2026-12-31 11:43:28 IST`
+- **Commit Message**: `feat(home): craft premium CompareBuy homepage with shopping illustrations`
+
+### Progression Summary
+Redesigned the CompareBuy homepage with a premium midnight-teal, emerald, and champagne-gold color palette in `web-app/src/index.css`.
+Added a bespoke isometric smart-shopping hero illustration (`web-app/src/assets/hero-shopping.jpg`) framed with glassmorphic floating highlights and clear welcome/CTA buttons.
+Created three custom SVG spot illustrations (`web-app/src/components/ShoppingIllustrations.jsx`) powering the 3-step "Compare · Record · Protect" visual journey and mission/helpline bento section.
+Verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1679 modules, built in 5.36s).
+
+### Keylogger Report
+A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
+Its contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [356e2e7] - 2026-12-31 11:41:01 IST
 
 - **Progression**: `a1f3881` --> `6162b3d` --> `356e2e7`
