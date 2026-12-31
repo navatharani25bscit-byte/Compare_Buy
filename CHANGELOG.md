@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2601fe1] - 2026-12-31 11:53:26 IST
+
+- **Progression**: `7ad2308` --> `9aceb1f` --> `2601fe1`
+- **Old Commit Hash**: `7ad2308`
+- **New Commit Hash**: `2601fe1`
+- **Timestamp (IST)**: `2026-12-31 11:53:26 IST`
+- **Commit Message**: `feat(dashboard): add real-data KPI cards, SVG charts, and comparison summaries`
+
+### Progression Summary
+Added pure-SVG responsive charts (`web-app/src/components/DashboardCharts.jsx`): an interactive **Option A vs Option B Landed Cost Bar Chart** (with hover INR readouts) and a **Category Spending Donut Chart** with percentage legend.
+Upgraded `OverviewDashboardView.jsx` to calculate every KPI strictly from real saved `localStorage` records: Total Spending (recommended), Price Gap / Savings Tracked (with % vs higher options), Purchase Statistics, GST Invoice / Warranty / Return-Window health meters, Wishlist Price Watch snippet, Comparison Summary cards, and Recent Purchases table.
+Styled chart, donut, KPI accent borders, and summary card layouts in `web-app/src/index.css` and verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1686 modules, built in 5.34s).
+
+### Keylogger Report
+A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
+Its contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [7ad2308] - 2026-12-31 11:50:53 IST
 
 - **Progression**: `0939df8` --> `53adbe7` --> `7ad2308`
