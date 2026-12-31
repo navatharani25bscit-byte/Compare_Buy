@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a1f3881] - 2026-12-31 11:36:07 IST
+
+- **Progression**: `45e7224` --> `a1f3881`
+- **Old Commit Hash**: `45e7224`
+- **New Commit Hash**: `a1f3881`
+- **Timestamp (IST)**: `2026-12-31 11:36:07 IST`
+- **Commit Message**: `feat(comparebuy): implement consumer purchase comparison app`
+
+### Progression Summary
+Replaced the RainWater Calculator template with CompareBuy (`compare_buy`, `com.example.compare_buy`) across Dart code, Android, Web, and tests.
+Added `ProductOption`, `ComparisonRecord`, and `ConsumerGuideSection` models with landed cost, effective unit price, transparent scoring, and JSON serialization.
+Implemented `ComparisonStorage` offline persistence (`shared_preferences`), `ComparisonResultCard`, and four Material 3 screens (`Home`, `Compare`, `Records`, `Guide`) with light/dark theme toggle.
+Updated `test/widget_test.dart` with calculation unit tests, serialization tests, and navigation widget tests.
+
+### Keylogger Report
+A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) exists and is modified in the working tree.
+Its contents were not read or staged for privacy and safety reasons.
+Verification note: `flutter` was not available on `PATH` in this environment, so `flutter analyze` and `flutter test` remain pending local execution.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
