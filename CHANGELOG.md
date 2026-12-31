@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c3e6b8b] - 2026-12-31 14:39:07 IST
+
+- **Progression**: `de7a294` --> `927f3a7` --> `c3e6b8b`
+- **Old Commit Hash**: `de7a294` (changelog commit: `927f3a7`)
+- **New Commit Hash**: `c3e6b8b`
+- **Timestamp (IST)**: `2026-12-31 14:39:07 IST`
+- **Commit Message**: `feat(dev): configure Vite dev server on port 8080`
+
+### Progression Summary
+Configured `web-app/vite.config.js` with `server: { port: 8080, host: true }` so `npm run dev` serves CompareBuy locally on `http://localhost:8080` and is reachable on the local network.
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [de7a294] - 2026-12-31 14:36:02 IST
 
 - **Progression**: `b271fbc` --> `c507226` --> `de7a294`
