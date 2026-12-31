@@ -1,5 +1,6 @@
-# CompareBuy
+# CompareBuy (25BIT060)
 
+> **Student Repository:** NAVATHARANI K R — `25BIT060`  
 > **Domain:** CompareBuy (Consumer Purchase Comparison Records & Legal Awareness)  
 > **Platforms:** Web (React + Vite) & Android/Web (Flutter)  
 > **Package ID:** `com.example.compare_buy`  
