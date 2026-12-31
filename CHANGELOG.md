@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [09a06ca] - 2026-12-31 12:56:04 IST
+
+- **Progression**: `3ab7bcc` --> `97390cb` --> `09a06ca`
+- **Old Commit Hash**: `3ab7bcc`
+- **New Commit Hash**: `09a06ca`
+- **Timestamp (IST)**: `2026-12-31 12:56:04 IST`
+- **Commit Message**: `feat(results): add comparison result cards and table highlighting best unit price and value`
+
+### Progression Summary
+Extracted and upgraded comparison output into `web-app/src/components/ComparisonResultsPanel.jsx` featuring a rich **Comparison Verdict** banner, responsive result cards (with **Better Value** emerald badge, **Lowest Unit Price** gold badge, comparable unit-price spotlight box, final total & savings pill, score bar, and warranty/return/GST chips), and a structured comparison table.
+Highlighted the **Comparable Unit Price** row and winning cells (`.row-highlight-unit`, `.cell-best-unit`, `.cell-best`, `.th-winner-pill`) in `web-app/src/index.css` and wired `ComparisonResultsPanel` cleanly into `CompareView.jsx`.
+Verified via `node greatest/web-app/src/utils/comparison.test.mjs` (`ALL PRICING MATH TESTS PASSED (6 suites)`) and `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1690 modules, built in 5.52s).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [3ab7bcc] - 2026-12-31 12:53:13 IST
 
 - **Progression**: `a843074` --> `71be09c` --> `3ab7bcc`
