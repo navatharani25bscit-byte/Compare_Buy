@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7373a42] - 2026-12-31 14:41:27 IST
+
+- **Progression**: `c3e6b8b` --> `3ce5c68` --> `7373a42`
+- **Old Commit Hash**: `c3e6b8b` (changelog commit: `3ce5c68`)
+- **New Commit Hash**: `7373a42`
+- **Timestamp (IST)**: `2026-12-31 14:41:27 IST`
+- **Commit Message**: `docs: minimize README with app id, name, description, tech, and end users`
+
+### Progression Summary
+Replaced `README.md` with a minimal overview listing App ID (`25BIT060`, package `com.example.compare_buy`), App Name, Description, Technical Uses, and End Users.
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [c3e6b8b] - 2026-12-31 14:39:07 IST
 
 - **Progression**: `de7a294` --> `927f3a7` --> `c3e6b8b`
