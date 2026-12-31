@@ -3,15 +3,22 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   Award,
+  Eye,
+  FolderOpen,
   Plus,
   RotateCcw,
+  Search,
   Sparkles,
   Trash2,
+  Upload,
 } from 'lucide-react';
 import { CATEGORIES } from '../data/consumerRights.js';
 import {
+  analyzeComparison,
   calculateOptionMetrics,
   calculatePriceDifferences,
+  formatDate,
+  formatINR,
 } from '../utils/comparison.js';
 import ComparisonResultsPanel from './ComparisonResultsPanel.jsx';
 
@@ -290,7 +297,13 @@ function ProductColumnCard({
   );
 }
 
-export default function CompareView({ onSaveRecord, onNotify }) {
+export default function CompareView({
+  records = [],
+  onSaveRecord,
+  onDeleteRecord,
+  onInspectRecord,
+  onNotify,
+}) {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState(CATEGORIES[0]);
   const [notes, setNotes] = useState('');
@@ -299,6 +312,60 @@ export default function CompareView({ onSaveRecord, onNotify }) {
     createEmptyProduct(1),
   ]);
   const [error, setError] = useState('');
+  const [recordQuery, setRecordQuery] = useState('');
+  const [recordCategory, setRecordCategory] = useState('All');
+
+  const filteredSavedRecords = useMemo(() => {
+    const q = recordQuery.trim().toLowerCase();
+    return records.filter((record) => {
+      if (recordCategory !== 'All' && record.category !== recordCategory) return false;
+      if (!q) return true;
+      const optionTexts = (
+        Array.isArray(record.options) && record.options.length > 0
+          ? record.options
+          : [record.optionA, record.optionB]
+      )
+        .filter(Boolean)
+        .flatMap((opt) => [opt.name, opt.productName, opt.brand, opt.seller]);
+      return [record.title, record.category, record.notes, ...optionTexts]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [records, recordQuery, recordCategory]);
+
+  const handleLoadSavedComparison = (record) => {
+    const sourceOptions =
+      Array.isArray(record.options) && record.options.length >= MIN_PRODUCTS
+        ? record.options.slice(0, MAX_PRODUCTS)
+        : [record.optionA, record.optionB].filter(Boolean);
+
+    const mapped = sourceOptions.map((opt, idx) => ({
+      id: `loaded-${Date.now()}-${idx}`,
+      name: opt.productName || opt.name || `Product ${idx + 1}`,
+      brand: opt.brand || '',
+      seller: opt.seller || '',
+      price: opt.price != null ? String(opt.price) : '',
+      priceBasis: opt.priceBasis === 'unit' ? 'unit' : 'total',
+      discountPercent: opt.discountPercent != null ? String(opt.discountPercent) : '0',
+      gstPercent: opt.gstPercent != null ? String(opt.gstPercent) : '0',
+      shippingCost: opt.shippingCost != null ? String(opt.shippingCost) : '0',
+      quantity: opt.quantity != null ? String(opt.quantity) : '1',
+      unit: opt.unit || 'piece',
+      warrantyMonths: opt.warrantyMonths != null ? String(opt.warrantyMonths) : '0',
+      returnWindowDays: opt.returnWindowDays != null ? String(opt.returnWindowDays) : '0',
+      hasInvoice: Boolean(opt.hasInvoice),
+    }));
+
+    setTitle(record.title || '');
+    setCategory(record.category || CATEGORIES[0]);
+    setNotes(record.notes || '');
+    setProducts(mapped.length >= MIN_PRODUCTS ? mapped : [createEmptyProduct(0), createEmptyProduct(1)]);
+    setError('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    onNotify?.(`Loaded "${record.title}" into Compare Studio.`);
+  };
 
   const evaluated = useMemo(() => {
     const metrics = products.map((p, idx) => ({
@@ -570,6 +637,156 @@ export default function CompareView({ onSaveRecord, onNotify }) {
         {/* Comparison Results Cards & Detailed Table */}
         <ComparisonResultsPanel evaluated={evaluated} />
       </form>
+
+      {/* Saved Previous Comparison Records Manager */}
+      <section className="card stack-md" aria-label="Saved product comparison records">
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+            gap: 12,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div className="stat-icon">
+              <FolderOpen size={19} />
+            </div>
+            <div>
+              <h2 className="card-title">
+                Saved Comparison Records ({filteredSavedRecords.length})
+              </h2>
+              <p className="card-muted">
+                View, search, reload side by side, or delete previous product comparisons.
+              </p>
+            </div>
+          </div>
+          <span className="badge badge-primary">{records.length} stored locally</span>
+        </div>
+
+        <div className="toolbar" style={{ marginBottom: 0 }}>
+          <div className="search-box">
+            <Search size={17} />
+            <input
+              type="search"
+              placeholder="Search saved comparisons by title, brand, shop, or notes..."
+              value={recordQuery}
+              onChange={(e) => setRecordQuery(e.target.value)}
+              aria-label="Search saved comparison records"
+            />
+          </div>
+          {(recordQuery || recordCategory !== 'All') && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => {
+                setRecordQuery('');
+                setRecordCategory('All');
+              }}
+            >
+              Clear
+            </button>
+          )}
+        </div>
+
+        <div className="chip-row">
+          {['All', ...CATEGORIES].map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`chip ${recordCategory === cat ? 'active' : ''}`}
+              onClick={() => setRecordCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {filteredSavedRecords.length === 0 ? (
+          <div className="empty-state">
+            <FolderOpen size={38} color="var(--text-muted)" />
+            <h3 className="card-title">
+              {records.length === 0
+                ? 'No saved comparisons yet'
+                : 'No comparisons match your search'}
+            </h3>
+            <p className="card-muted">
+              {records.length === 0
+                ? 'Complete the comparison above and click "Save Comparison" to keep a permanent record.'
+                : 'Try clearing your search or choosing another category.'}
+            </p>
+          </div>
+        ) : (
+          <div className="record-list">
+            {filteredSavedRecords.map((record) => {
+              const analysis = analyzeComparison(record);
+              const count =
+                Array.isArray(record.options) && record.options.length > 0
+                  ? record.options.length
+                  : 2;
+              return (
+                <article key={record.id} className="record-item">
+                  <div className="record-main">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
+                      <div className="record-title" style={{ marginBottom: 0 }}>
+                        {record.title}
+                      </div>
+                      <span className="badge badge-primary">{record.category}</span>
+                      <span
+                        className="badge"
+                        style={{ background: 'var(--bg-subtle)', color: 'var(--text-muted)' }}
+                      >
+                        {count} products
+                      </span>
+                    </div>
+                    <div className="record-meta">
+                      <span>{formatDate(record.createdAt)}</span>
+                      <span>
+                        A: {analysis.optionA.name} ({formatINR(analysis.optionA.totalCost)})
+                      </span>
+                      <span>
+                        B: {analysis.optionB.name} ({formatINR(analysis.optionB.totalCost)})
+                      </span>
+                      <span>Spread: {formatINR(analysis.priceDifference)}</span>
+                    </div>
+                  </div>
+                  <div className="record-actions" style={{ flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => handleLoadSavedComparison(record)}
+                    >
+                      <Upload size={14} />
+                      <span>Load</span>
+                    </button>
+                    {onInspectRecord && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => onInspectRecord(record)}
+                      >
+                        <Eye size={14} />
+                        <span>View</span>
+                      </button>
+                    )}
+                    {onDeleteRecord && (
+                      <button
+                        type="button"
+                        className="btn btn-danger-soft btn-sm"
+                        aria-label={`Delete ${record.title}`}
+                        onClick={() => onDeleteRecord(record.id, record.title)}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

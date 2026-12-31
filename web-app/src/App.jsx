@@ -268,7 +268,13 @@ export default function App() {
           />
         )}
         {activeTab === 'compare' && (
-          <CompareView onSaveRecord={handleSaveRecord} onNotify={notify} />
+          <CompareView
+            records={records}
+            onSaveRecord={handleSaveRecord}
+            onDeleteRecord={handleDeleteRecord}
+            onInspectRecord={setSelectedRecord}
+            onNotify={notify}
+          />
         )}
         {activeTab === 'wishlist' && (
           <WishlistView
