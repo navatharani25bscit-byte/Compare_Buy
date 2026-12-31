@@ -14,6 +14,8 @@ Responsive web application for **product price comparison**, **purchase record k
   - Common red flags accordion & official government portal links (`consumerhelpline.gov.in`, `e-jagriti.gov.in`, `consumeraffairs.gov.in`)
   - Interactive pre-purchase evidence checklist saved locally
 - **Original Brand Logo:** Custom SVG shopping bag + price-comparison symbol (`public/comparebuy-logo.svg` and `src/components/CompareBuyLogo.jsx`) used across the navbar, footer, hero, comparison studio, records modal, rights badge, and browser favicon.
+- **Responsive Navigation Bar & Global Search:** Two-tier navbar with the CompareBuy logo, working live search dropdown across pages/purchases/wishlist/legal rights (with clear & Escape support), menu icons for **Home**, **Dashboard**, **Purchase**, **Compare**, **Wishlist**, **Analytics**, **Legal Awareness**, and **Profile**, live count badges, and a mobile hamburger drawer.
+- **Dedicated Views:** Overview **Dashboard**, **Wishlist** price watch (`localStorage`), **Analytics** (category savings bars & GST invoice coverage), and **Profile** settings with full JSON backup export.
 - **Light & Dark Mode:** Responsive layout for desktop, tablet, and mobile devices.
 
 ## Run Locally

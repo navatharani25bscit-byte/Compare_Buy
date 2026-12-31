@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0939df8] - 2026-12-31 11:49:08 IST
+
+- **Progression**: `9753acb` --> `f546c44` --> `b56bcc0` --> `0939df8`
+- **Old Commit Hash**: `9753acb`
+- **New Commit Hash**: `0939df8`
+- **Timestamp (IST)**: `2026-12-31 11:49:08 IST`
+- **Commit Message**: `feat(nav): add responsive 8-item navbar, global search, and new views`
+
+### Progression Summary
+Rebuilt `Navbar.jsx` as a responsive two-tier header featuring the CompareBuy logo, working global search bar (live dropdown across pages, saved purchase records, wishlist items, and CPA 2019 rights/red flags with Escape/click-outside/clear handling), quick Wishlist/Theme/Profile icons, mobile hamburger drawer, and all 8 navigation items (`Home`, `Dashboard`, `Purchase`, `Compare`, `Wishlist`, `Analytics`, `Legal Awareness`, `Profile`).
+Added four dedicated views (`OverviewDashboardView.jsx`, `WishlistView.jsx`, `AnalyticsView.jsx`, `ProfileView.jsx`) with full `localStorage` persistence and JSON backup export.
+Wired routes and navigation links cleanly in `App.jsx`, `DashboardView.jsx`, `Footer.jsx`, and `index.css`.
+Verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1684 modules, built in 4.96s).
+
+### Keylogger Report
+A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
+Its contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [9753acb] - 2026-12-31 11:46:06 IST
 
 - **Progression**: `8d3f1c9` --> `ceae8fb` --> `9753acb`
