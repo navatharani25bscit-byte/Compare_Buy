@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   AlertTriangle,
+  Ban,
   BookOpen,
   ChevronDown,
   ChevronUp,
@@ -8,11 +9,14 @@ import {
   Gavel,
   Globe,
   Handshake,
+  IndianRupee,
   Info,
   Landmark,
   ListChecks,
   MessageSquare,
+  PackageX,
   PhoneCall,
+  ReceiptText,
   Scale,
   ScrollText,
   ShieldAlert,
@@ -28,6 +32,7 @@ import {
   RED_FLAGS,
   REDRESSAL_STEPS,
   STATUTORY_RIGHTS,
+  UNFAIR_PRACTICE_GUIDE,
 } from '../data/consumerRights.js';
 import { CompareBuyLogo } from './CompareBuyLogo.jsx';
 
@@ -45,6 +50,10 @@ const RIGHT_ICONS = {
   Handshake,
   Globe,
   ShieldAlert,
+  IndianRupee,
+  PackageX,
+  ReceiptText,
+  Ban,
 };
 
 export default function RightsView({ checkedItems, onToggleCheck }) {
@@ -212,6 +221,47 @@ export default function RightsView({ checkedItems, onToggleCheck }) {
                 <p className="card-muted" style={{ flex: 1 }}>
                   {item.text}
                 </p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section>
+        <div style={{ marginBottom: 14 }}>
+          <span className="feature-eyebrow-tag" style={{ marginBottom: 6 }}>
+            <AlertTriangle size={12} />
+            <span>Identify &amp; Act</span>
+          </span>
+          <h2 className="section-heading" style={{ marginBottom: 4 }}>
+            Common Unfair Practices &amp; Lawful Next Steps
+          </h2>
+          <p className="card-muted" style={{ marginBottom: 0 }}>
+            What overcharging, defective products, misleading ads, incorrect billing, and unfair
+            trade practices look like—and the lawful action to take for each.
+          </p>
+        </div>
+        <div className="rights-icon-grid">
+          {UNFAIR_PRACTICE_GUIDE.map((item) => {
+            const Icon = RIGHT_ICONS[item.icon] || AlertTriangle;
+            return (
+              <article
+                key={item.title}
+                className={`card right-card stack-sm tone-${item.tone || 'primary'}`}
+              >
+                <div className="right-card-top">
+                  <div className="right-icon-badge">
+                    <Icon size={22} />
+                  </div>
+                </div>
+                <h3 className="card-title">{item.title}</h3>
+                <p className="card-muted">{item.whatItMeans}</p>
+                <div className="right-example">
+                  <strong>Watch for:</strong> {item.warningSign}
+                </div>
+                <div className="right-tip">
+                  <strong>Lawful next step:</strong> {item.lawfulStep}
+                </div>
               </article>
             );
           })}

@@ -265,3 +265,56 @@ export const PROTECTION_MECHANISMS = [
     text: 'Consumers may claim compensation for defective or hazardous products, and multiple affected buyers can file a collective complaint.',
   },
 ];
+
+export const UNFAIR_PRACTICE_GUIDE = [
+  {
+    icon: 'IndianRupee',
+    tone: 'gold',
+    title: 'Overcharging',
+    whatItMeans:
+      'Charging more than the printed MRP (inclusive of taxes) or adding undisclosed fees, inflated shipping, or forced add-ons at checkout.',
+    warningSign: 'A ₹999 MRP product billed at ₹1,149 after hidden "handling" or "convenience" charges.',
+    lawfulStep:
+      'Save the MRP label and checkout screenshot, write to the seller / Grievance Officer demanding a refund of the excess, then register on National Consumer Helpline (1915) or e-Jagriti with your invoice.',
+  },
+  {
+    icon: 'PackageX',
+    tone: 'coral',
+    title: 'Defective Products',
+    whatItMeans:
+      'Supplying goods that are damaged, expired, unsafe, incomplete, or do not perform the purpose they were sold for.',
+    warningSign: 'A new appliance that fails within days or a sealed food pack past its expiry date.',
+    lawfulStep:
+      'Record an unboxing video and photos, claim repair, replacement, or refund under warranty and the seller return policy, and escalate with the invoice to NCH or the Consumer Commission for compensation.',
+  },
+  {
+    icon: 'Megaphone',
+    tone: 'accent',
+    title: 'Misleading Advertisements',
+    whatItMeans:
+      'False or exaggerated claims about price, discount, quality, certification, or benefits that induce a purchase.',
+    warningSign: '"50% off" banners where the MRP is inflated, or fake BIS/FSSAI claims on packaging.',
+    lawfulStep:
+      'Capture the dated ad, listing URL, and price history; complain to the platform Grievance Officer and report misleading advertising to the Central Consumer Protection Authority via consumeraffairs.gov.in or the NCH.',
+  },
+  {
+    icon: 'ReceiptText',
+    tone: 'primary',
+    title: 'Incorrect Billing',
+    whatItMeans:
+      'Wrong quantity or item billed, duplicate charges, incorrect GST/tax calculation, or refusal to issue a written tax invoice.',
+    warningSign: 'Two units charged when one was delivered, or a bill that omits GSTIN and itemised tax.',
+    lawfulStep:
+      'Reconcile the bill with your order and payment receipt, request a corrected GST invoice and refund in writing, and escalate with both documents to the Grievance Officer, NCH, or e-Jagriti.',
+  },
+  {
+    icon: 'Ban',
+    tone: 'warning',
+    title: 'Unfair Trade Practices',
+    whatItMeans:
+      'Forced bundling, coercive or deceptive dark patterns, arbitrary refusal of lawful returns, or restrictive terms imposed by sellers.',
+    warningSign: 'Pre-ticked add-ons, "non-returnable" labels on defective goods, or pressure to pay off-platform.',
+    lawfulStep:
+      'Preserve screenshots, chat records, and payment proof; send a written complaint demanding fair resolution, then pursue mediation through NCH or file a complaint before the appropriate Consumer Commission.',
+  },
+];
