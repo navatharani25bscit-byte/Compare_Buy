@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [70127a8] - 2026-12-31 12:33:40 IST
+
+- **Progression**: `baa8b0d` --> `251d598` --> `70127a8`
+- **Old Commit Hash**: `baa8b0d`
+- **New Commit Hash**: `70127a8`
+- **Timestamp (IST)**: `2026-12-31 12:33:40 IST`
+- **Commit Message**: `feat(purchases): add discount, tax fields, and live calculation breakdown`
+
+### Progression Summary
+Added **Discount (%)** and **Tax / GST (%)** fields (range-validated `0%–100%`) to `web-app/src/components/PurchaseForm.jsx`.
+Implemented `calculatePurchaseBreakdown()` to auto-compute Subtotal, Discount Amount, Taxable Amount, Tax/GST Amount, Final Purchase Amount, and per-unit effective cost in INR.
+Displayed a live styled **Calculation Breakdown** card (`.calc-breakdown`) inside `PurchaseForm.jsx`, saved the computed fields to `localStorage`, and added **Discount** and **Tax / GST** columns to the Logged Purchases table in `RecordsView.jsx`.
+Verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1687 modules, built in 5.42s).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [baa8b0d] - 2026-12-31 11:54:35 IST
 
 - **Progression**: `2601fe1` --> `bded327` --> `baa8b0d`
