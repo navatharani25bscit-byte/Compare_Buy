@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c37eb47] - 2026-12-31 14:10:18 IST
+
+- **Progression**: `478c90a` --> `6e0bc3d` --> `c37eb47`
+- **Old Commit Hash**: `478c90a` (changelog commit: `6e0bc3d`)
+- **New Commit Hash**: `c37eb47`
+- **Timestamp (IST)**: `2026-12-31 14:10:18 IST`
+- **Commit Message**: `feat(compare): load saved wishlist products directly into comparison columns`
+
+### Progression Summary
+Added a **Wishlist Products for Comparison** picker in `web-app/src/components/CompareView.jsx` that lists saved wishlist items with brand, expected price, priority, and category, and supports multi-select **Compare Selected**, **Add to Columns**, and per-item **Send to Compare**.
+Mapped wishlist fields into comparison product columns (name, brand, seller, expected price, category, and defaults for GST/warranty/return/invoice) and wired `wishlist`, `wishlistSeed`, and `onStartCompare` through `web-app/src/App.jsx` and `WishlistView.jsx` so the Wishlist **Compare** button preloads that item.
+Added `.wishlist-pick.is-selected` highlighting in `web-app/src/index.css`; verified via `npm.cmd run build` (`vite build`: 1690 modules, built in 6.37s) and `node src/utils/comparison.test.mjs` (`ALL PRICING MATH TESTS PASSED (6 suites)`).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [478c90a] - 2026-12-31 13:36:24 IST
 
 - **Progression**: `2e02c4c` --> `cbb9cc0` --> `478c90a`
