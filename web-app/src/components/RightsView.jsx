@@ -36,6 +36,7 @@ import {
 } from '../data/consumerRights.js';
 import { CompareBuyLogo } from './CompareBuyLogo.jsx';
 import ComplaintDraftGenerator from './ComplaintDraftGenerator.jsx';
+import ConsumerRightsQuiz from './ConsumerRightsQuiz.jsx';
 
 const RIGHT_ICONS = {
   ShieldCheck,
@@ -380,6 +381,8 @@ export default function RightsView({ checkedItems, onToggleCheck }) {
       </section>
 
       <ComplaintDraftGenerator />
+
+      <ConsumerRightsQuiz />
 
       <section>
         <h2 className="section-heading">Official Government Portals</h2>
