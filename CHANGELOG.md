@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7f713ac] - 2026-12-31 14:10:46 IST
+
+- **Progression**: `c37eb47` --> `298381e` --> `7f713ac`
+- **Old Commit Hash**: `c37eb47` (changelog commit: `298381e`)
+- **New Commit Hash**: `7f713ac`
+- **Timestamp (IST)**: `2026-12-31 14:10:46 IST`
+- **Commit Message**: `feat(analytics): add spending summaries, category statistics, shop-wise spending, and comparison charts from actual records`
+
+### Progression Summary
+Upgraded `web-app/src/components/AnalyticsView.jsx` with spending summaries (total tracked spending, savings/price gap, average logged purchase, GST invoice coverage, and shop count) computed strictly from saved purchases and comparisons.
+Added category statistics and shop-wise spending breakdowns with progress bars and data tables, plus `CategoryDonutChart` and `SpendComparisonBarChart` from `DashboardCharts.jsx` using actual record data, while retaining the existing price-gap and documentation-health sections.
+Verified via `npm.cmd run build` (`vite build`: 1690 modules, built in 6.37s) and `node src/utils/comparison.test.mjs` (`ALL PRICING MATH TESTS PASSED (6 suites)`).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [c37eb47] - 2026-12-31 14:10:18 IST
 
 - **Progression**: `478c90a` --> `6e0bc3d` --> `c37eb47`
