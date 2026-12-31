@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [001e909] - 2026-12-31 14:23:13 IST
+
+- **Progression**: `74878b5` --> `7196527` --> `001e909`
+- **Old Commit Hash**: `74878b5` (changelog commit: `7196527`)
+- **New Commit Hash**: `001e909`
+- **Timestamp (IST)**: `2026-12-31 14:23:13 IST`
+- **Commit Message**: `feat(legal): explain CPA 2019, consumer responsibilities, and protection mechanisms`
+
+### Progression Summary
+Expanded the Legal Awareness page in `web-app/src/components/RightsView.jsx` with three new sections: a **Consumer Protection Act, 2019** overview (scope, remedies, CCPA, e-commerce framework), six numbered **Consumer Responsibilities**, and six **Important Consumer Protection Mechanisms** (NCH, Commissions/e-Jagriti, mediation, CCPA, Grievance Officer, product liability & collective action).
+Added `CPA_OVERVIEW`, `CONSUMER_RESPONSIBILITIES`, and `PROTECTION_MECHANISMS` data plus icon mappings in `web-app/src/data/consumerRights.js` and `.responsibility-item` / `.responsibility-num` styles in `web-app/src/index.css`, leaving all existing sections untouched.
+Verified via `npm.cmd run build` (`vite build`: 1690 modules, built in 6.32s) and `node src/utils/comparison.test.mjs` (`ALL PRICING MATH TESTS PASSED (6 suites)`).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [74878b5] - 2026-12-31 14:19:42 IST
 
 - **Progression**: `7f713ac` --> `74d8f03` --> `74878b5`
