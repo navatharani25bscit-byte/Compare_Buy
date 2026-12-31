@@ -425,7 +425,7 @@ export default function WishlistView({
                     <button
                       type="button"
                       className="btn btn-secondary btn-sm"
-                      onClick={onStartCompare}
+                      onClick={() => onStartCompare?.(item)}
                     >
                       <ArrowLeftRight size={14} />
                       <span>Compare</span>

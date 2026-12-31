@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeftRight,
   Award,
   Eye,
   FolderOpen,
+  Heart,
   Plus,
   RotateCcw,
   Search,
@@ -32,6 +33,25 @@ function createEmptyProduct(index) {
     brand: '',
     seller: '',
     price: '',
+    priceBasis: 'total',
+    discountPercent: '0',
+    gstPercent: '18',
+    shippingCost: '0',
+    quantity: '1',
+    unit: 'piece',
+    warrantyMonths: '12',
+    returnWindowDays: '10',
+    hasInvoice: true,
+  };
+}
+
+function mapWishlistToProduct(item, index) {
+  return {
+    id: `wish-cmp-${item.id}-${Date.now()}-${index}`,
+    name: item.name || '',
+    brand: item.brand || '',
+    seller: item.seller || 'Wishlist',
+    price: item.targetPrice > 0 ? String(item.targetPrice) : '',
     priceBasis: 'total',
     discountPercent: '0',
     gstPercent: '18',
@@ -299,6 +319,9 @@ function ProductColumnCard({
 
 export default function CompareView({
   records = [],
+  wishlist = [],
+  wishlistSeed = null,
+  onClearWishlistSeed,
   onSaveRecord,
   onDeleteRecord,
   onInspectRecord,
@@ -314,6 +337,7 @@ export default function CompareView({
   const [error, setError] = useState('');
   const [recordQuery, setRecordQuery] = useState('');
   const [recordCategory, setRecordCategory] = useState('All');
+  const [selectedWishlistIds, setSelectedWishlistIds] = useState([]);
 
   const filteredSavedRecords = useMemo(() => {
     const q = recordQuery.trim().toLowerCase();
@@ -366,6 +390,56 @@ export default function CompareView({
     window.scrollTo({ top: 0, behavior: 'smooth' });
     onNotify?.(`Loaded "${record.title}" into Compare Studio.`);
   };
+
+  const handleLoadWishlistProducts = (items, mode = 'replace') => {
+    const chosen = items.slice(0, MAX_PRODUCTS);
+    if (chosen.length === 0) return;
+
+    const mapped = chosen.map(mapWishlistToProduct);
+    setProducts((prev) => {
+      let nextProducts;
+      if (mode === 'append') {
+        const filled = prev.filter((p) => p.name.trim() || p.brand.trim() || Number(p.price) > 0);
+        nextProducts = [...filled, ...mapped].slice(0, MAX_PRODUCTS);
+      } else {
+        nextProducts = mapped;
+      }
+      while (nextProducts.length < MIN_PRODUCTS) {
+        nextProducts.push(createEmptyProduct(nextProducts.length));
+      }
+      return nextProducts;
+    });
+    setTitle((prev) =>
+      prev.trim()
+        ? prev
+        : chosen.length > 1
+          ? `${chosen[0].name} vs ${chosen[1].name}`
+          : `${chosen[0].name} Comparison`,
+    );
+    if (chosen[0]?.category && category === CATEGORIES[0]) {
+      setCategory(chosen[0].category);
+    }
+    setError('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    onNotify?.(
+      mode === 'append'
+        ? `Added ${mapped.length} wishlist product(s) to Compare Studio.`
+        : `Loaded ${mapped.length} wishlist product(s) into Compare Studio.`,
+    );
+  };
+
+  const toggleWishlistSelection = (id) => {
+    setSelectedWishlistIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  useEffect(() => {
+    if (!wishlistSeed || wishlistSeed.length === 0) return;
+    handleLoadWishlistProducts(wishlistSeed, 'append');
+    setSelectedWishlistIds(wishlistSeed.map((item) => item.id));
+    onClearWishlistSeed?.();
+  }, [wishlistSeed]);
 
   const evaluated = useMemo(() => {
     const metrics = products.map((p, idx) => ({
@@ -607,6 +681,127 @@ export default function CompareView({
               />
             </div>
           </div>
+        </section>
+
+        {/* Wishlist Products — Compare Saved Items Directly */}
+        <section className="card stack-md" aria-label="Compare saved wishlist products">
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              flexWrap: 'wrap',
+              gap: 12,
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div className="stat-icon">
+                <Heart size={19} />
+              </div>
+              <div>
+                <h2 className="card-title">
+                  Wishlist Products for Comparison ({wishlist.length})
+                </h2>
+                <p className="card-muted">
+                  Select saved wishlist products to load their name, brand, and expected price
+                  directly into the comparison columns.
+                </p>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                disabled={selectedWishlistIds.length === 0}
+                onClick={() =>
+                  handleLoadWishlistProducts(
+                    wishlist.filter((item) => selectedWishlistIds.includes(item.id)),
+                    'replace',
+                  )
+                }
+              >
+                <ArrowLeftRight size={14} />
+                <span>
+                  Compare Selected ({Math.min(selectedWishlistIds.length, MAX_PRODUCTS)})
+                </span>
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={selectedWishlistIds.length === 0}
+                onClick={() =>
+                  handleLoadWishlistProducts(
+                    wishlist.filter((item) => selectedWishlistIds.includes(item.id)),
+                    'append',
+                  )
+                }
+              >
+                <Plus size={14} />
+                <span>Add to Columns</span>
+              </button>
+            </div>
+          </div>
+
+          {wishlist.length === 0 ? (
+            <div className="empty-state">
+              <Heart size={38} color="var(--text-muted)" />
+              <h3 className="card-title">No wishlist products yet</h3>
+              <p className="card-muted">
+                Add products with brand and expected price in the Wishlist tab to compare them
+                directly here.
+              </p>
+            </div>
+          ) : (
+            <div className="history-cards-grid">
+              {wishlist.map((item) => {
+                const selected = selectedWishlistIds.includes(item.id);
+                return (
+                  <article
+                    key={item.id}
+                    className={`card history-card stack-sm wishlist-pick ${selected ? 'is-selected' : ''}`}
+                  >
+                    <label
+                      className="checkbox-row"
+                      style={{ alignItems: 'flex-start', gap: 10 }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => toggleWishlistSelection(item.id)}
+                        aria-label={`Select ${item.name} for comparison`}
+                      />
+                      <span style={{ flex: 1, minWidth: 0 }}>
+                        <strong>{item.name}</strong>
+                        <span
+                          className="card-muted"
+                          style={{ display: 'block', fontSize: '0.82rem' }}
+                        >
+                          {item.brand || '—'}
+                          {item.seller ? ` · ${item.seller}` : ''}
+                        </span>
+                      </span>
+                      <span className="badge badge-warning">
+                        {item.targetPrice > 0 ? formatINR(item.targetPrice) : 'Price TBD'}
+                      </span>
+                    </label>
+                    <div className="history-card-footer">
+                      <span className="card-muted" style={{ fontSize: '0.76rem' }}>
+                        {item.priority || 'Medium'} priority · {item.category || 'General'}
+                      </span>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => handleLoadWishlistProducts([item], 'append')}
+                      >
+                        <Plus size={14} />
+                        <span>Send to Compare</span>
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* Side-by-Side Product Cards */}

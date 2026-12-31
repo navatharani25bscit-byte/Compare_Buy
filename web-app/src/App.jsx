@@ -52,6 +52,7 @@ export default function App() {
   const [checkedItems, setCheckedItems] = useState(() => readStorage(STORAGE_KEYS.checklist, []));
   const [selectedRecord, setSelectedRecord] = useState(null);
   const [editingPurchase, setEditingPurchase] = useState(null);
+  const [compareWishlistSeed, setCompareWishlistSeed] = useState(null);
   const [confirmState, setConfirmState] = useState(null);
   const [toast, setToast] = useState('');
   const toastTimerRef = useRef(null);
@@ -171,6 +172,11 @@ export default function App() {
     notify(`Updated "${updated.name}" in Wishlist.`);
   };
 
+  const handleStartCompareFromWishlist = (item) => {
+    setCompareWishlistSeed(item ? [item] : null);
+    setActiveTab('compare');
+  };
+
   const handleDeleteWishlist = (id, label) => {
     const title = label || wishlist.find((item) => item.id === id)?.name || 'this item';
     setConfirmState({
@@ -284,6 +290,9 @@ export default function App() {
         {activeTab === 'compare' && (
           <CompareView
             records={records}
+            wishlist={wishlist}
+            wishlistSeed={compareWishlistSeed}
+            onClearWishlistSeed={() => setCompareWishlistSeed(null)}
             onSaveRecord={handleSaveRecord}
             onDeleteRecord={handleDeleteRecord}
             onInspectRecord={setSelectedRecord}
@@ -296,7 +305,7 @@ export default function App() {
             onAddItem={handleAddWishlist}
             onUpdateItem={handleUpdateWishlist}
             onDeleteItem={handleDeleteWishlist}
-            onStartCompare={() => setActiveTab('compare')}
+            onStartCompare={handleStartCompareFromWishlist}
           />
         )}
         {activeTab === 'analytics' && (
