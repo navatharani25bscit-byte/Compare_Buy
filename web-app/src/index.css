@@ -2154,6 +2154,11 @@ textarea {
   box-shadow: var(--shadow-md);
 }
 
+.history-card.is-editing {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
 .history-card-top {
   display: flex;
   justify-content: space-between;

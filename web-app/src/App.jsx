@@ -166,9 +166,23 @@ export default function App() {
     notify(`Added "${item.name}" to Wishlist.`);
   };
 
-  const handleDeleteWishlist = (id) => {
-    setWishlist((prev) => prev.filter((item) => item.id !== id));
-    notify('Removed item from Wishlist.');
+  const handleUpdateWishlist = (updated) => {
+    setWishlist((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
+    notify(`Updated "${updated.name}" in Wishlist.`);
+  };
+
+  const handleDeleteWishlist = (id, label) => {
+    const title = label || wishlist.find((item) => item.id === id)?.name || 'this item';
+    setConfirmState({
+      title: 'Remove from Wishlist?',
+      message: `Are you sure you want to remove "${title}" from your wishlist? Your expected budget and wishlist counts will update automatically.`,
+      confirmLabel: 'Remove Item',
+      onConfirm: () => {
+        setWishlist((prev) => prev.filter((item) => item.id !== id));
+        setConfirmState(null);
+        notify(`Removed "${title}" from Wishlist.`);
+      },
+    });
   };
 
   const handleLoadSamplePurchases = () => {
@@ -280,6 +294,7 @@ export default function App() {
           <WishlistView
             items={wishlist}
             onAddItem={handleAddWishlist}
+            onUpdateItem={handleUpdateWishlist}
             onDeleteItem={handleDeleteWishlist}
             onStartCompare={() => setActiveTab('compare')}
           />
