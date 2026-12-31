@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2e02c4c] - 2026-12-31 12:59:34 IST
+
+- **Progression**: `09a06ca` --> `a20e522` --> `2e02c4c`
+- **Old Commit Hash**: `09a06ca`
+- **New Commit Hash**: `2e02c4c`
+- **Timestamp (IST)**: `2026-12-31 12:59:34 IST`
+- **Commit Message**: `feat(compare): add save, view, search, reload, and delete for comparison records`
+
+### Progression Summary
+Added an inline **Saved Comparison Records** manager right below the comparison results in `web-app/src/components/CompareView.jsx`, wired to `records`, `onSaveRecord`, `onDeleteRecord` (with `ConfirmDialog`), and `onInspectRecord` in `App.jsx`.
+Users can save new comparisons, search previous records (title, brand, product, seller, notes), filter by category chips, **View** full breakdowns, **Load** saved 2–4 product sets back into the form, and **Delete** with confirmation.
+Verified via `node greatest/web-app/src/utils/comparison.test.mjs` (`ALL PRICING MATH TESTS PASSED (6 suites)`) and `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1690 modules, built in 5.53s).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [09a06ca] - 2026-12-31 12:56:04 IST
 
 - **Progression**: `3ab7bcc` --> `97390cb` --> `09a06ca`
