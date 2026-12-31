@@ -317,7 +317,9 @@ export default function RecordsView({
                   <th>Shop</th>
                   <th className="num">Qty</th>
                   <th className="num">Unit Price</th>
-                  <th className="num">Total</th>
+                  <th className="num">Discount</th>
+                  <th className="num">Tax / GST</th>
+                  <th className="num">Final Total</th>
                   <th>Invoice</th>
                   <th className="num">Action</th>
                 </tr>
@@ -334,6 +336,12 @@ export default function RecordsView({
                     <td>{item.shop}</td>
                     <td className="num">{item.quantity}</td>
                     <td className="num">{formatINR(item.price)}</td>
+                    <td className="num">
+                      {item.discountPercent ? `${item.discountPercent}%` : '0%'}
+                    </td>
+                    <td className="num">
+                      {item.taxPercent ? `${item.taxPercent}%` : '0%'}
+                    </td>
                     <td className="num">
                       <strong>{formatINR(item.totalAmount)}</strong>
                     </td>

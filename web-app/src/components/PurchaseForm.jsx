@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertCircle, CheckCircle2, Plus, RotateCcw } from 'lucide-react';
+import { AlertCircle, Calculator, Plus, RotateCcw } from 'lucide-react';
 import { CATEGORIES } from '../data/consumerRights.js';
 import { formatINR } from '../utils/comparison.js';
 
@@ -18,8 +18,37 @@ function createInitialValues() {
     shop: '',
     date: getTodayIsoDate(),
     price: '',
+    discountPercent: '0',
+    taxPercent: '18',
     hasInvoice: true,
     notes: '',
+  };
+}
+
+function calculatePurchaseBreakdown(values) {
+  const qty = Number(values.quantity) > 0 ? Number(values.quantity) : 0;
+  const unitPrice = Number(values.price) > 0 ? Number(values.price) : 0;
+  const discountPct = Math.min(100, Math.max(0, Number(values.discountPercent) || 0));
+  const taxPct = Math.min(100, Math.max(0, Number(values.taxPercent) || 0));
+
+  const subtotal = qty * unitPrice;
+  const discountAmount = subtotal * (discountPct / 100);
+  const taxableAmount = Math.max(0, subtotal - discountAmount);
+  const taxAmount = taxableAmount * (taxPct / 100);
+  const finalAmount = taxableAmount + taxAmount;
+  const effectiveUnitCost = qty > 0 ? finalAmount / qty : 0;
+
+  return {
+    qty,
+    unitPrice,
+    discountPct,
+    taxPct,
+    subtotal,
+    discountAmount,
+    taxableAmount,
+    taxAmount,
+    finalAmount,
+    effectiveUnitCost,
   };
 }
 
@@ -61,6 +90,22 @@ function validatePurchase(values) {
     errors.price = 'Price exceeds allowed range.';
   }
 
+  const discountRaw = values.discountPercent.toString().trim();
+  if (discountRaw !== '') {
+    const discount = Number(discountRaw);
+    if (!Number.isFinite(discount) || discount < 0 || discount > 100) {
+      errors.discountPercent = 'Discount must be between 0% and 100%.';
+    }
+  }
+
+  const taxRaw = values.taxPercent.toString().trim();
+  if (taxRaw !== '') {
+    const tax = Number(taxRaw);
+    if (!Number.isFinite(tax) || tax < 0 || tax > 100) {
+      errors.taxPercent = 'Tax / GST must be between 0% and 100%.';
+    }
+  }
+
   return errors;
 }
 
@@ -72,9 +117,7 @@ export default function PurchaseForm({ onAddPurchase, onCancel }) {
   const errors = validatePurchase(values);
   const showError = (field) => (submitted || touched[field]) && errors[field];
 
-  const qtyNum = Number(values.quantity) > 0 ? Number(values.quantity) : 0;
-  const priceNum = Number(values.price) > 0 ? Number(values.price) : 0;
-  const lineTotal = qtyNum * priceNum;
+  const breakdown = calculatePurchaseBreakdown(values);
 
   const handleChange = (field, nextValue) => {
     setValues((prev) => ({ ...prev, [field]: nextValue }));
@@ -100,11 +143,18 @@ export default function PurchaseForm({ onAddPurchase, onCancel }) {
       productName: values.productName.trim(),
       brand: values.brand.trim(),
       category: values.category,
-      quantity: Number(values.quantity),
+      quantity: breakdown.qty,
       shop: values.shop.trim(),
       date: values.date,
-      price: Number(values.price),
-      totalAmount: lineTotal,
+      price: breakdown.unitPrice,
+      discountPercent: breakdown.discountPct,
+      discountAmount: breakdown.discountAmount,
+      taxPercent: breakdown.taxPct,
+      taxAmount: breakdown.taxAmount,
+      subtotal: breakdown.subtotal,
+      taxableAmount: breakdown.taxableAmount,
+      totalAmount: breakdown.finalAmount,
+      effectiveUnitCost: breakdown.effectiveUnitCost,
       hasInvoice: Boolean(values.hasInvoice),
       notes: values.notes.trim(),
       createdAt: new Date().toISOString(),
@@ -114,14 +164,23 @@ export default function PurchaseForm({ onAddPurchase, onCancel }) {
 
   return (
     <form className="card stack-md purchase-form" onSubmit={handleSubmit} noValidate>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'flex-start',
+          gap: 12,
+          flexWrap: 'wrap',
+        }}
+      >
         <div>
           <span className="badge badge-primary" style={{ marginBottom: 6 }}>
             Add Purchase Entry
           </span>
           <h2 className="card-title">Log a New Purchase</h2>
           <p className="card-muted">
-            Record product, brand, shop, quantity, date, and unit price with instant validation.
+            Record product details with discount and tax (GST) to see the live final amount and
+            calculation breakdown.
           </p>
         </div>
         <button type="button" className="btn btn-secondary btn-sm" onClick={handleReset}>
@@ -273,6 +332,50 @@ export default function PurchaseForm({ onAddPurchase, onCancel }) {
         </div>
 
         <div className="field">
+          <label htmlFor="pf-discount">Discount (%)</label>
+          <input
+            id="pf-discount"
+            type="number"
+            min="0"
+            max="100"
+            step="0.1"
+            placeholder="0"
+            className={showError('discountPercent') ? 'is-invalid' : ''}
+            value={values.discountPercent}
+            onChange={(e) => handleChange('discountPercent', e.target.value)}
+            onBlur={() => handleBlur('discountPercent')}
+            aria-invalid={Boolean(showError('discountPercent'))}
+          />
+          {showError('discountPercent') && (
+            <span className="field-error">
+              <AlertCircle size={13} /> {errors.discountPercent}
+            </span>
+          )}
+        </div>
+
+        <div className="field">
+          <label htmlFor="pf-tax">Tax / GST (%)</label>
+          <input
+            id="pf-tax"
+            type="number"
+            min="0"
+            max="100"
+            step="0.1"
+            placeholder="18"
+            className={showError('taxPercent') ? 'is-invalid' : ''}
+            value={values.taxPercent}
+            onChange={(e) => handleChange('taxPercent', e.target.value)}
+            onBlur={() => handleBlur('taxPercent')}
+            aria-invalid={Boolean(showError('taxPercent'))}
+          />
+          {showError('taxPercent') && (
+            <span className="field-error">
+              <AlertCircle size={13} /> {errors.taxPercent}
+            </span>
+          )}
+        </div>
+
+        <div className="field">
           <label htmlFor="pf-notes">Notes (optional)</label>
           <input
             id="pf-notes"
@@ -295,12 +398,54 @@ export default function PurchaseForm({ onAddPurchase, onCancel }) {
         </div>
       </div>
 
+      {/* Live Calculation Breakdown */}
+      <div className="calc-breakdown" aria-live="polite">
+        <div className="calc-breakdown-head">
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
+            <Calculator size={17} color="var(--primary)" />
+            <span>Calculation Breakdown</span>
+          </span>
+          <span className="badge badge-primary">Auto-calculated</span>
+        </div>
+
+        <div className="calc-rows">
+          <div className="calc-row">
+            <span>
+              Subtotal ({breakdown.qty} × {formatINR(breakdown.unitPrice)})
+            </span>
+            <strong>{formatINR(breakdown.subtotal)}</strong>
+          </div>
+          <div className="calc-row is-discount">
+            <span>Discount ({breakdown.discountPct.toFixed(1)}%)</span>
+            <strong>−{formatINR(breakdown.discountAmount)}</strong>
+          </div>
+          <div className="calc-row">
+            <span>Taxable Amount</span>
+            <strong>{formatINR(breakdown.taxableAmount)}</strong>
+          </div>
+          <div className="calc-row is-tax">
+            <span>Tax / GST ({breakdown.taxPct.toFixed(1)}%)</span>
+            <strong>+{formatINR(breakdown.taxAmount)}</strong>
+          </div>
+          <div className="calc-row is-final">
+            <span>
+              Final Purchase Amount
+              {breakdown.qty > 1 && (
+                <small className="calc-unit-note">
+                  {' '}
+                  ({formatINR(breakdown.effectiveUnitCost)} / unit)
+                </small>
+              )}
+            </span>
+            <strong>{formatINR(breakdown.finalAmount)}</strong>
+          </div>
+        </div>
+      </div>
+
       <div className="form-total-bar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <CheckCircle2 size={18} color="var(--primary)" />
+        <div>
           <span>
-            Calculated Total ({qtyNum || 0} × {formatINR(priceNum)}):{' '}
-            <strong>{formatINR(lineTotal)}</strong>
+            Final Payable: <strong>{formatINR(breakdown.finalAmount)}</strong>
           </span>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>

@@ -2027,6 +2027,77 @@ textarea {
   font-size: 0.9rem;
 }
 
+.calc-breakdown {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calc-breakdown-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+.calc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-row strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.calc-row.is-discount strong {
+  color: var(--success);
+}
+
+.calc-row.is-tax strong {
+  color: var(--warning);
+}
+
+.calc-row.is-final {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.calc-row.is-final strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.15rem;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.calc-unit-note {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .compare-layout {
