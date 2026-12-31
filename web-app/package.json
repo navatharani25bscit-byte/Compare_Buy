@@ -1,0 +1,21 @@
+{
+  "name": "comparebuy-legal-awareness",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CompareBuy - Legal Awareness: React + Vite app for product price comparison, purchase records, and Indian consumer rights.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.542.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.1.2"
+  }
+}

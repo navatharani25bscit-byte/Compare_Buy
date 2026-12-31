@@ -1,0 +1,168 @@
+export const CATEGORIES = [
+  'Electronics',
+  'Home Appliances',
+  'Groceries & Essentials',
+  'Fashion & Footwear',
+  'Health & Wellness',
+  'Furniture & Living',
+  'Services & Subscriptions',
+  'Other',
+];
+
+export const STATUTORY_RIGHTS = [
+  {
+    id: 'safety',
+    title: 'Right to Safety',
+    summary:
+      'Protection against goods, services, or hazardous products that endanger life, health, or property.',
+    tip: 'Verify BIS/ISI, FSSAI, or safety certifications on appliances, food, and electronics before checkout.',
+  },
+  {
+    id: 'informed',
+    title: 'Right to be Informed',
+    summary:
+      'Clear disclosure of quality, quantity, potency, purity, standard, MRP, manufacturing date, and total price.',
+    tip: 'Always capture a screenshot showing full pricing, GST, delivery fees, and seller details.',
+  },
+  {
+    id: 'choose',
+    title: 'Right to Choose',
+    summary:
+      'Access to a variety of goods and services at competitive prices without forced bundling or pressure.',
+    tip: 'Compare at least two sellers side by side using effective unit cost rather than headline discounts.',
+  },
+  {
+    id: 'heard',
+    title: 'Right to be Heard',
+    summary:
+      'Assurance that consumer grievances and concerns will receive due consideration at appropriate forums.',
+    tip: 'Put complaints in writing via email or the platform grievance portal so you have a dated trail.',
+  },
+  {
+    id: 'redressal',
+    title: 'Right to Seek Redressal',
+    summary:
+      'Fair settlement against unfair trade practices, restrictive trade practices, or defective goods/deficient services.',
+    tip: 'Preserve invoices, comparison records, unboxing photos, and chat logs to substantiate claims.',
+  },
+  {
+    id: 'education',
+    title: 'Right to Consumer Education',
+    summary:
+      'Knowledge and skills needed to make informed, lawful purchasing decisions throughout life.',
+    tip: 'Learn the difference between seller warranty, brand warranty, and statutory consumer protection.',
+  },
+];
+
+export const REDRESSAL_STEPS = [
+  {
+    step: '01',
+    title: 'Preserve Your Evidence Pack',
+    description:
+      'Save the GST invoice/bill, payment confirmation, product listing screenshot, comparison record, delivery label, and photos or videos of any defect.',
+  },
+  {
+    step: '02',
+    title: 'Raise a Written Complaint with Seller / Grievance Officer',
+    description:
+      'Under E-Commerce Rules, platforms appoint a Grievance Officer. Send a calm written notice quoting your order ID, issue summary, and desired resolution (refund, repair, or replacement).',
+  },
+  {
+    step: '03',
+    title: 'Escalate to National Consumer Helpline (NCH)',
+    description:
+      'For pre-litigation mediation, register your grievance via toll-free 1915, WhatsApp +91 8800001915, or consumerhelpline.gov.in with your evidence attached.',
+  },
+  {
+    step: '04',
+    title: 'File Formally via e-Jagriti (Consumer Commission)',
+    description:
+      'If unresolved, file a consumer complaint electronically on e-jagriti.gov.in (which integrates the earlier e-Daakhil workflow) in the commission matching the value paid.',
+  },
+];
+
+export const JURISDICTION_TIERS = [
+  {
+    tier: 'District Consumer Commission',
+    limit: 'Up to ₹50 Lakhs',
+    basis: 'Value of goods or services paid as consideration',
+    filing: 'Online via e-Jagriti or in person at District Commission',
+  },
+  {
+    tier: 'State Consumer Commission',
+    limit: 'More than ₹50 Lakhs to ₹2 Crores',
+    basis: 'Value of goods or services paid as consideration',
+    filing: 'Online via e-Jagriti or State Commission registry',
+  },
+  {
+    tier: 'National Commission (NCDRC)',
+    limit: 'More than ₹2 Crores',
+    basis: 'Value of goods or services paid as consideration',
+    filing: 'Online via e-Jagriti or NCDRC registry',
+  },
+];
+
+export const RED_FLAGS = [
+  {
+    title: 'Hidden Checkout Fees & Inflated Shipping',
+    detail:
+      'A low advertised price can become more expensive than a retail store once handling, packaging, convenience, or shipping fees are added at checkout.',
+  },
+  {
+    title: 'Refusal to Issue a Written Tax Invoice',
+    detail:
+      'Buying without a proper invoice weakens warranty claims, return eligibility, and proof of consideration paid during a dispute.',
+  },
+  {
+    title: 'Misleading Pack Sizes (Unit Price Distortion)',
+    detail:
+      'Compare ₹ per kg, ₹ per litre, or ₹ per piece instead of comparing packet totals directly. Smaller "offer" packs can quietly cost more per unit.',
+  },
+  {
+    title: 'Short or Vague Return / Warranty Terms',
+    detail:
+      'Unverified third-party sellers sometimes list "non-returnable" or "seller-only warranty" clauses. Always confirm authorized service center coverage.',
+  },
+  {
+    title: 'Overcharging Above MRP',
+    detail:
+      'Retailers cannot legally charge above the printed Maximum Retail Price (MRP) inclusive of taxes for packaged goods.',
+  },
+  {
+    title: 'Urgency & Off-Platform Payment Links',
+    detail:
+      'Beware of countdown pressure tactics or requests to pay via personal UPI links outside an authorized checkout flow.',
+  },
+];
+
+export const OFFICIAL_PORTALS = [
+  {
+    name: 'National Consumer Helpline (NCH)',
+    handle: '1915 / 1800-11-4000',
+    subtitle: 'Pre-litigation grievance registration • 8:00 AM–8:00 PM (excl. national holidays) • WhatsApp: +91 8800001915',
+    url: 'https://consumerhelpline.gov.in',
+  },
+  {
+    name: 'e-Jagriti Portal (formerly e-Daakhil)',
+    handle: 'e-jagriti.gov.in',
+    subtitle: 'Official online filing and tracking of complaints before District, State, and National Consumer Commissions',
+    url: 'https://e-jagriti.gov.in',
+  },
+  {
+    name: 'Dept. of Consumer Affairs',
+    handle: 'consumeraffairs.gov.in',
+    subtitle: 'Statutory notifications, Consumer Protection Act 2019 resources, and E-Commerce Rules updates',
+    url: 'https://consumeraffairs.gov.in',
+  },
+];
+
+export const PRE_PURCHASE_CHECKLIST = [
+  'Compared total landed cost (price after discount + GST + shipping/handling)',
+  'Verified effective price per unit (₹/kg, ₹/L, ₹/piece)',
+  'Checked seller rating, business name, and grievance contact details',
+  'Confirmed official brand warranty duration and nearest service center',
+  'Read the return, exchange, cancellation, and refund policy before paying',
+  'Verified that a written GST invoice or digital receipt will be issued',
+  'Checked MRP and statutory certifications (BIS/ISI, FSSAI, BEE where applicable)',
+  'Saved a dated screenshot of the offer listing and saved record in CompareBuy',
+];
