@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8820dea] - 2026-12-31 14:31:55 IST
+
+- **Progression**: `9d536ca` --> `1a6f700` --> `8820dea`
+- **Old Commit Hash**: `9d536ca` (changelog commit: `1a6f700`)
+- **New Commit Hash**: `8820dea`
+- **Timestamp (IST)**: `2026-12-31 14:31:55 IST`
+- **Commit Message**: `feat(legal): add complaint draft generator with National Consumer Helpline resources`
+
+### Progression Summary
+Added `web-app/src/components/ComplaintDraftGenerator.jsx` and embedded it in `RightsView.jsx`: users enter product, brand, shop, purchase date/order/amount, issue type, issue details, desired resolution, contact info, and evidence checkboxes to generate a formal CPA 2019 complaint letter with copy and `.txt` download actions.
+Included an official **National Consumer Helpline (NCH)** resources panel with 1915 / 1800-11-4000, WhatsApp +91 8800001915, consumerhelpline.gov.in, service hours, and e-Jagriti, plus `.complaint-draft-text` and `.nch-resources` styles in `web-app/src/index.css`.
+Verified via `npm.cmd run build` (`vite build`: 1691 modules, built in 6.33s) and `node src/utils/comparison.test.mjs` (`ALL PRICING MATH TESTS PASSED (6 suites)`).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [9d536ca] - 2026-12-31 14:30:11 IST
 
 - **Progression**: `001e909` --> `2abd620` --> `9d536ca`
