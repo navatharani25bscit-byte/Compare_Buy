@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9d536ca] - 2026-12-31 14:30:11 IST
+
+- **Progression**: `001e909` --> `2abd620` --> `9d536ca`
+- **Old Commit Hash**: `001e909` (changelog commit: `2abd620`)
+- **New Commit Hash**: `9d536ca`
+- **Timestamp (IST)**: `2026-12-31 14:30:11 IST`
+- **Commit Message**: `feat(legal): explain unfair practices and lawful next steps for five common disputes`
+
+### Progression Summary
+Added a **Common Unfair Practices & Lawful Next Steps** icon-card section to `web-app/src/components/RightsView.jsx` explaining overcharging, defective products, misleading advertisements, incorrect billing, and unfair trade practices with "Watch for" examples and specific escalation paths.
+Added the `UNFAIR_PRACTICE_GUIDE` dataset and matching icon mappings in `web-app/src/data/consumerRights.js` while preserving all existing Legal Awareness sections.
+Verified via `npm.cmd run build` (`vite build`: 1690 modules, built in 6.29s).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [001e909] - 2026-12-31 14:23:13 IST
 
 - **Progression**: `74878b5` --> `7196527` --> `001e909`
