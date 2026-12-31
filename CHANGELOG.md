@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [baa8b0d] - 2026-12-31 11:54:35 IST
+
+- **Progression**: `2601fe1` --> `bded327` --> `baa8b0d`
+- **Old Commit Hash**: `2601fe1`
+- **New Commit Hash**: `baa8b0d`
+- **Timestamp (IST)**: `2026-12-31 11:54:35 IST`
+- **Commit Message**: `feat(purchases): add validated purchase form with product, brand, shop, date, and price`
+
+### Progression Summary
+Added `web-app/src/components/PurchaseForm.jsx` with fields for **Product Name**, **Brand**, **Category**, **Quantity**, **Shop / Store**, **Purchase Date**, **Unit Price (₹)**, GST invoice checkbox, and optional notes.
+Implemented inline touch/submit validation (minimum length checks, valid category, positive quantity `<= 10,000`, non-future purchase date, positive price `<= ₹10 Cr`), accessible `aria-invalid` states, red error styling, live calculated total bar, and Reset action.
+Integrated `PurchaseForm` and the persisted Logged Purchases table into `RecordsView.jsx` and `App.jsx` (`comparebuy_web_purchases_v1` in `localStorage`) with search, category, and invoice filters plus delete support.
+Verified production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1687 modules, built in 5.35s).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [2601fe1] - 2026-12-31 11:53:26 IST
 
 - **Progression**: `7ad2308` --> `9aceb1f` --> `2601fe1`
@@ -18,8 +38,8 @@ Upgraded `OverviewDashboardView.jsx` to calculate every KPI strictly from real s
 Styled chart, donut, KPI accent borders, and summary card layouts in `web-app/src/index.css` and verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1686 modules, built in 5.34s).
 
 ### Keylogger Report
-A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
-Its contents were not read or staged for privacy and safety reasons.
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
 
 ---
 
@@ -37,8 +57,8 @@ Added smooth staggered fade-up entrance, hover lift, accent bar sweep, icon spri
 Mounted `FeatureCards` on both `Home` (`DashboardView.jsx`) and `Dashboard` (`OverviewDashboardView.jsx`) and verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1685 modules, built in 5.43s).
 
 ### Keylogger Report
-A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
-Its contents were not read or staged for privacy and safety reasons.
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
 
 ---
 
@@ -57,8 +77,8 @@ Wired routes and navigation links cleanly in `App.jsx`, `DashboardView.jsx`, `Fo
 Verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1684 modules, built in 4.96s).
 
 ### Keylogger Report
-A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
-Its contents were not read or staged for privacy and safety reasons.
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
 
 ---
 
@@ -76,8 +96,8 @@ Applied the logo across the app: `Navbar`, `Footer`, `DashboardView` (hero welco
 Removed unused Lucide imports (`Sparkles`, `Scale`) and verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1680 modules, `dist/comparebuy-logo.svg` verified).
 
 ### Keylogger Report
-A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
-Its contents were not read or staged for privacy and safety reasons.
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
 
 ---
 
@@ -96,8 +116,8 @@ Created three custom SVG spot illustrations (`web-app/src/components/ShoppingIll
 Verified the production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1679 modules, built in 5.36s).
 
 ### Keylogger Report
-A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
-Its contents were not read or staged for privacy and safety reasons.
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
 
 ---
 
@@ -116,8 +136,8 @@ Built the Indian Consumer Rights hub covering the 6 CPA 2019 statutory rights, 4
 Verified production bundle via `npm.cmd run build` (`vite build`: 1677 modules, built in 5.22s) and verified landed-cost/scoring math via Node.
 
 ### Keylogger Report
-A log file (`setup/keylogger/Windows/logs/2026-12-31__11-07-59.log`) remains modified and unstaged in the working tree.
-Its contents were not read or staged for privacy and safety reasons.
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
 
 ---
 
