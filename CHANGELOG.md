@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [734c5af] - 2026-12-31 12:35:44 IST
+
+- **Progression**: `70127a8` --> `288051c` --> `734c5af`
+- **Old Commit Hash**: `70127a8`
+- **New Commit Hash**: `734c5af`
+- **Timestamp (IST)**: `2026-12-31 12:35:44 IST`
+- **Commit Message**: `feat(history): add Purchase History page with search, sort, and filters`
+
+### Progression Summary
+Added dedicated **Purchase History** page (`web-app/src/components/PurchaseHistoryView.jsx`) merging logged purchases and saved comparisons with summary KPIs, detailed product cards, full Price & Tax Breakdown modal, copyable summary, and sample history loader.
+Implemented live **search** (product, brand, shop, category, notes), **sorting** (Newest, Oldest, Highest/Lowest Amount, Product A–Z, Brand/Seller A–Z), **filters** (Record Type, Shop, Invoice Status, Category chips, From/To Date range), and filtered **CSV / JSON** export.
+Wired the **History** tab (with live record count pill) into `Navbar.jsx` and `App.jsx`, added logged purchases to the global navbar search dropdown, and styled responsive card/filter layouts in `index.css`.
+Verified production build via `npm.cmd run build --prefix greatest/web-app` (`vite build`: 1688 modules, built in 5.54s).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-07-59.log` modified, `2026-12-31__12-02-01.log` untracked).
+Their contents were not read or staged for privacy and safety reasons.
+
+---
+
 ## [70127a8] - 2026-12-31 12:33:40 IST
 
 - **Progression**: `baa8b0d` --> `251d598` --> `70127a8`
