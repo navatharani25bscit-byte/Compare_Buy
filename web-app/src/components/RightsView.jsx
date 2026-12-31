@@ -35,6 +35,7 @@ import {
   UNFAIR_PRACTICE_GUIDE,
 } from '../data/consumerRights.js';
 import { CompareBuyLogo } from './CompareBuyLogo.jsx';
+import ComplaintDraftGenerator from './ComplaintDraftGenerator.jsx';
 
 const RIGHT_ICONS = {
   ShieldCheck,
@@ -377,6 +378,8 @@ export default function RightsView({ checkedItems, onToggleCheck }) {
           </div>
         </div>
       </section>
+
+      <ComplaintDraftGenerator />
 
       <section>
         <h2 className="section-heading">Official Government Portals</h2>
